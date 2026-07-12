@@ -18,8 +18,12 @@ type Section = {
   entries: PageEntry[];
 };
 
-/** Sections. A section with one entry renders without a separator. */
+/** Sections. Every named section renders with its separator, even if it has a single entry. */
 const sections: Section[] = [
+  {
+    separator: 'Code Schools',
+    entries: [{ name: 'Tether Academy', url: '/portfolio/tether/academy', icon: 'GraduationCap' }],
+  },
   {
     separator: 'API References',
     entries: Object.entries(SPECS).map(([slug, { title }]) => ({
@@ -166,10 +170,10 @@ const sections: Section[] = [
   },
 ];
 
-const omitSingleSection = (s: Section) =>
-  s.entries.length > 1
-    ? [{ type: 'separator' as const, name: s.separator }, ...s.entries.flatMap(toNode)]
-    : s.entries.flatMap(toNode);
+const omitSingleSection = (s: Section) => [
+  { type: 'separator' as const, name: s.separator },
+  ...s.entries.flatMap(toNode),
+];
 
 const toNode = (entry: PageEntry): Node =>
   ({
