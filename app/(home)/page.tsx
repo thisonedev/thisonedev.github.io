@@ -12,8 +12,13 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Marquee } from '@/app/(home)/marquee';
 import { Hero, PreviewImages, ProcessStrip, Writing } from '@/app/(home)/page.client';
 import { cn } from '@/lib/cn';
+import KasimaImage from '../../content/images/reference-kasima.jpeg';
+import KhangImage from '../../content/images/reference-khang.jpeg';
+import PongImage from '../../content/images/reference-pong.jpeg';
+import StephenImage from '../../content/images/reference-stephen.jpeg';
 import StoryImage from '../../content/images/story.png';
 
 const headingVariants = cva('font-medium tracking-tight', {
@@ -93,6 +98,8 @@ export default function Page() {
 
         <ToolStrip />
 
+        <Testimonials />
+
         <WorkSamples />
 
         <ProcessSection />
@@ -137,14 +144,96 @@ function ToolStrip() {
   );
 }
 
+const testimonials = [
+  {
+    user: 'Kasima Tharnpipitchai',
+    role: 'Chief Technology Officer, OMG Network',
+    image: KasimaImage,
+    message: `Dmytro worked with us at OMG Network as a technical writer. He took our developer portal and reworked how we maintained it, so the documentation actually kept pace with how fast the product was evolving.
+
+He also put together sample code and small demo apps that helped partners integrate on their own. I remember the Bitfinex team going through the integration without any major questions for us, which says a lot about how clear the docs were.
+
+He also did a lot of the work on the spec for our Community Points Engine, which we submitted as part of Reddit's scaling competition. He wasn't the lead on that project, but he pulled a lot of it together and made sure it actually read well and made sense to people outside our team.
+
+Dmytro is easy to work with, reliable, and just gets things done without needing a lot of hand-holding. Great person to have on a team.`,
+  },
+  {
+    user: 'Stephen Fluin',
+    role: 'Head of Developer Relations, Chainlink',
+    image: StephenImage,
+    message: `Dmytro is an excellent communicator and documentation expert.
+
+His technical depth and expertise ensure that documentation he owns are technically correct and well-informed with code samples, taking on the heart of developer documentation.
+
+Combining this with his empathy means that he's an asset to any DevRel / API team.`,
+  },
+  {
+    user: 'Pong Cheecharern',
+    role: 'Technical Product Manager, OMG Network',
+    image: PongImage,
+    message: `Dmytro is a strong technical writer, developer relations and an all rounded software specialist that can wear multiple different hats.
+
+He is not afraid to jump in with high ownership and get a good grasp of difficult technical domain.
+
+His high bar for technical writing quality, obsession with good developer experience and ability to work autonomously can be a force multiplier that gives your software product a polish required for good integrations experience.`,
+  },
+  {
+    user: 'Khang Mai',
+    role: 'Lead Software Engineer, Myria',
+    image: KhangImage,
+    message: `I had the pleasure of working with Dmytro during our time at Myria, where we built our SDK ecosystem and developer experience from the ground up.
+
+D consistently demonstrated strong technical curiosity, deep research skills, and an excellent ability to translate complex technical concepts into clear and practical documentation.
+
+He didn't just document feature, he invested time in understanding the underlying architecture, developer workflows, and potential challenges that users might face.
+
+His contributions to our SDK documentation, technical guides, and sample implementations played a significant role in helping developers onboard quickly and successfully integrate with core platform. Beyond his technical writing expertise, he regularly brought valuable insights and thoughtful suggestions that improved both the developer experience and the overall quality of our technical resources.
+
+I would highly recommend D to any team looking for a technical writer who can effectively bridge the gap between engineering and developers while maintaining a strong technical foundation.`,
+  },
+];
+
+function Testimonials() {
+  return (
+    <>
+      <div className="relative col-span-full overflow-hidden rounded-2xl">
+        <Marquee className="p-6">
+          {testimonials.map((item) => (
+            <div
+              key={item.user}
+              className="flex w-[320px] shrink-0 flex-col rounded-xl border bg-fd-card text-landing-foreground p-4 shadow-lg max-h-[360px]"
+            >
+              <p className="min-h-0 flex-1 overflow-y-auto pr-1 text-sm whitespace-pre-wrap">
+                {item.message}
+              </p>
+              <div className="mt-auto flex shrink-0 flex-row items-center gap-2 pt-4">
+                <Image
+                  src={item.image}
+                  alt={item.user}
+                  width={32}
+                  height={32}
+                  className="size-8 rounded-full object-cover"
+                />
+                <div>
+                  <p className="text-sm font-medium">{item.user}</p>
+                  <p className="text-xs text-fd-muted-foreground">{item.role}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </Marquee>
+      </div>
+    </>
+  );
+}
+
 function WorkSamples() {
   return (
     <>
       <div
         className={cn(
           cardVariants({
-            variant: 'secondary',
-            className: 'flex items-center justify-center p-0',
+            className: 'flex items-center justify-center overflow-hidden p-0',
           }),
         )}
       >
