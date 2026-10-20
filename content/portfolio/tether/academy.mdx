@@ -1,12 +1,12 @@
 ---
-title: Tether Academy
+title: P2P Academy
 description: Interactive code school for the Tether product suite. MDX lessons, in-browser TypeScript editor, vendored examples synced from upstream SDKs.
 ---
 
 - **Role:** Curriculum architect and engineering writer, building the academy and authoring the lessons
 - **Status:** V1, QVAC track live
 
-[Watch the demo on YouTube](https://youtu.be/m3e4nDuLERo) · [Try the academy](https://thisonedev.github.io/tether-academy/)
+[Watch the demo on YouTube](https://youtu.be/D6FSQOY6YjQ) · [Try the academy](https://p2pacademy.cc/)
 
 ## Background
 
@@ -16,47 +16,61 @@ As we are all aware, Tether has recently expanded into other verticals, includin
 
 ## Goal
 
-My answer to this opportunity is a fresh Codecademy-style learning center for their full product suite. If my instinct is correct, this company will not stop at one product. They are going to expand. This is why having a place where both humans and agents can learn about their tech will become extremely valuable.
+My answer to this opportunity is a fresh Codecademy-style learning center for their full product suite. This academy is an attempt to solve this problem and become an all-in-one place for anyone to learn, build, test, and engage with all existing and future Tether products.
 
-The current MVP covers 70 QVAC lessons with 18 chapters dedicated to each capability area, including model loading, image manipulation, and voice assistance. The goal of this version is for people to get familiar with the concept and receive feedback from the Tether team. If there's enough interest, I will dedicate a significant chunk of my time to this project alone.
+The academy has been a live product for almost three months now. The latest state of the app includes:
 
-![demo](../../images/tether-academy-demo.png)
+- 100+ lessons for the QVAC course with a clear tutorial and code sample for each lesson.
+- Fully working Mac/Linux/Windows desktop app that runs on the Tether P2P stack: Pears, QVAC, Hypercore, Bare, etc.
+- The same identity layer that powers Keet.
+- Playground to build local AI-powered workflows
+- Secure device pairing between devices.
+- Local AI assistant.
+- QVAC model management.
+- Code execution on your own device.
+- Monaco editor for enhanced developer interactivity.
+- Extensive unit and integration tests.
+
+![demo](../../images/p2p-academy-demo.png)
 
 ## Setup
 
-### 1. Prerequisites
-
-- Node.js 20.18+ (Node 20 LTS works, Node 22 also fine)
-- npm 10+ (pnpm 11 also works on Node 22.13+)
-
-### 2. Install dependencies
-
-From the project root:
+### 1. Clone the repository
 
 ```
-npm install
+git clone https://github.com/thisonedev/p2p-academy.git
 ```
 
-### 3. Start the dev server
+### 2. Enter p2p-academy directory
 
 ```
-npm run dev
+cd p2p-academy
 ```
 
-The dev server runs Turbopack with HMR. For a webpack fallback, use `npm run dev:webpack`. To start clean, use `npm run dev:clean`.
+### 3. Install dependencies
+
+```
+pnpm install
+```
+
+## Running the app
+
+```
+pnpm run dev
+```
 
 ## Build
 
 The site is a static export. The full pipeline runs the lesson sync and the vendored-example verifier before `next build`:
 
 ```
-npm run build
+pnpm run build
 ```
 
 For a quick visual check without the prebuild:
 
 ```
-npm run build:dev
+pnpm run build:dev
 ```
 
 Output goes to `out/`. Drop the directory on any static host.

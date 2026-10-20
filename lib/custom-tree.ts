@@ -22,7 +22,7 @@ type Section = {
 const sections: Section[] = [
   {
     separator: 'Code Schools',
-    entries: [{ name: 'Tether Academy', url: '/portfolio/tether/academy', icon: 'GraduationCap' }],
+    entries: [{ name: 'P2P Academy', url: '/portfolio/tether/academy', icon: 'GraduationCap' }],
   },
   {
     separator: 'API References',
