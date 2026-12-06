@@ -1,8 +1,6 @@
 # Technical Writing Portfolio
 
-A docs-as-code portfolio site for **Dmytro**, a senior technical writer covering APIs, blockchain ecosystems, and AI tooling. The site is itself a portfolio piece: built with the same tools and patterns used for client work, and structured so both humans and AI agents can consume it.
-
-**Live:** https://thisonedev.github.io
+A docs-as-code portfolio site for Dmytro, a senior technical writer covering APIs, blockchain ecosystems, and AI tooling. The site is itself a portfolio piece: built with the same tools and patterns used for client work, and structured so both humans and AI agents can consume it.
 
 ---
 
@@ -12,19 +10,19 @@ The portfolio contains 60+ MDX pages organized into nine sections, plus six full
 
 ### Featured case studies
 
-| Client | What I shipped | Impact |
+| Client | What I did | Impact |
 |---|---|---|
-| [OMG Network](/content/portfolio/case-studies/omg-network.mdx) | Docusaurus portal rebuild, omg-js samples app, exchange & wallet guides | Integration time 2h → 3m |
-| [Chainlink](/content/portfolio/case-studies/chainlink.mdx) | Migration to open-source Eleventy, integration guides for every new feed | Support volume −30–40% |
-| [Myria](/content/portfolio/case-studies/myria.mdx) | Portal from scratch, SDK references, TypeScript samples app | Partner integration −70–80% |
-| [Paytomat](/content/portfolio/case-studies/paytomat.mdx) | Content strategy, whitepapers, NCR/Poster/1C API docs | Engagement +35–45% |
+| [OMG Network](/content/portfolio/case-studies/omg-network.mdx) | Docusaurus portal rebuild, omg-js samples app, exchange & wallet guides | Integration time cut from 2 hours to 3 minutes |
+| [Chainlink](/content/portfolio/case-studies/chainlink.mdx) | Migration to open-source Eleventy, integration guides for every new feed | Support volume cut by 30 to 40% |
+| [Myria](/content/portfolio/case-studies/myria.mdx) | Portal from scratch, SDK references, TypeScript samples app | Partner integration time cut by 70 to 80% |
+| [Paytomat](/content/portfolio/case-studies/paytomat.mdx) | Content strategy, whitepapers, NCR/Poster/1C API docs | Engagement grew 35 to 45% |
 
 ---
 
 ## Tech stack
 
-- **[Fumadocs](https://fumadocs.dev)** — docs framework on top of Next.js
-- **Next.js 16** with `output: 'export'` — full static export to `out/`
+- **[Fumadocs](https://fumadocs.dev)**: docs framework on top of Next.js
+- **Next.js 16** with `output: 'export'`: full static export to `out/`
 - **MDX** for content authoring
 - **[fumadocs-openapi](https://fumadocs.dev/docs/openapi)** for the API reference pages
 - **Tailwind v4** with the `fumadocs-ui` preset
@@ -35,10 +33,10 @@ The portfolio contains 60+ MDX pages organized into nine sections, plus six full
 
 Built for both humans and AI agents:
 
-- [`llms.txt`](/llms.txt) — site index with descriptions, structured for LLM ingestion
-- [`llms-full.txt`](/llms-full.txt) — full snapshot for long-context agents
-- [`skill.md`](/skill.md) — manifest describing what the site is and how to retrieve content
-- **Content negotiation** — every page available as Markdown at `/llms.mdx/<path>/content.md`
+- [`llms.txt`](/llms.txt): site index with descriptions, structured for LLM ingestion
+- [`llms-full.txt`](/llms-full.txt): full snapshot for long-context agents
+- [`skill.md`](/skill.md): manifest describing what the site is and how to retrieve content
+- **Markdown export**: every page available as Markdown at `/llms.mdx/<path>/content.md`
 - **JSON-LD** on the homepage (Person schema)
 
 ---
@@ -50,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) — the site is served from the `/` route in dev. The portfolio tree lives at `/portfolio/`, blog at `/blog/`.
+Open [http://localhost:3000](http://localhost:3000). The site is served from the `/` route in dev. The portfolio tree lives at `/portfolio/`, blog at `/blog/`.
 
 ### Scripts
 
@@ -92,7 +90,7 @@ export const SPECS = {
 } as const;
 ```
 
-The sidebar tree, llms.txt, and static params all derive from this object — one change, three places updated.
+The sidebar tree, llms.txt, and static params all derive from this object.
 
 ---
 
@@ -104,5 +102,5 @@ Manual deploy is the same build:
 
 ```bash
 npm run build
-# → ./out is the deployable artifact
+# ./out is the deployable artifact
 ```
