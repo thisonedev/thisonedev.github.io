@@ -6,11 +6,11 @@ date: 2026-06-23
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Steps, Step } from 'fumadocs-ui/components/steps';
 
-A few weeks ago I migrated a GitBook API reference to Mintlify. The GitBook version was functional, but it ran into its limits on an API-heavy page: no native OpenAPI rendering, no try-it playground, and a sidebar that has to be hand-built every time an endpoint ships. Mintlify was the test target because it generates all three from a valid OpenAPI schema, with no extra setup.
+A few weeks ago I migrated a GitBook API reference to Mintlify. The GitBook version was functional, but it ran into its limits on an API-heavy page: no native OpenAPI rendering, no try-it playground, and a sidebar that has to be hand-built every time an endpoint is added. Mintlify was the test target because it generates all three from a valid OpenAPI schema, with no extra setup.
 
 I picked Hyperliquid's perpetuals API as the conversion source. It's a well-known reference and it's the kind of single-URL, multi-endpoint API common in the space. All 30 perpetuals info operations post to `POST /info` and use a `type` field in the body to distinguish between them. That single URL is the first quirk the GitBook source hides.
 
-The entire conversion for this paritcular challenge was done through Claude. Getting consistent output took more iteration than I expected because the GitBook source format and the OpenAPI spec don't map cleanly to each other, and Mintlify's parser is strict in ways the spec doesn't warn you about. This post is about those constraints and how to spell them out in your prompt so the first conversion comes out right.
+I did the entire conversion for this challenge through Claude. Getting consistent output took more iteration than I expected because the GitBook source format and the OpenAPI spec don't map directly onto each other, and Mintlify's parser is strict in ways the spec doesn't warn you about. This post is about those constraints and how to spell them out in your prompt so the first conversion comes out right.
 
 ![04](../images/blog-04.png)
 **Before**
@@ -20,7 +20,7 @@ The entire conversion for this paritcular challenge was done through Claude. Get
 
 ## Why Mintlify renders OpenAPI differently
 
-GitBook treats API documentation as just another markdown page. You write it, you format it, you ship it. There's no schema validation, no structured sidebar. The result looks fine but requires a lot of manual maintenance as endpoints change.
+GitBook treats API documentation as just another markdown page. You write it, you format it, you publish it. There's no schema validation, no structured sidebar. The result looks fine but requires a lot of manual maintenance as endpoints change.
 
 Mintlify takes a different approach. You give it a valid OpenAPI 3.1.0 schema and it generates the reference automatically: sidebar navigation grouped by tags, request and response schema explorers, and an interactive playground on every endpoint. The tradeoff is that it's strict. A malformed schema or an incorrect YAML value doesn't produce a warning. It either silently drops the page from the sidebar or renders nothing at all.
 
@@ -63,7 +63,7 @@ GitBook uses its own templating layer on top of markdown. The Hyperliquid source
 
 `<mark style="color:green;">` wraps the HTTP method. `<mark style="color:red;">\*</mark>` marks required fields. Response sections sit inside `{% tabs %}` and `{% tab title="200: OK" %}` blocks that GitBook renders as tabbed panes. None of this has an OpenAPI equivalent.
 
-**The fix:** Claude handles the stripping correctly when given a representative sample and a clear target format. The `required` array in each request body picks up the right fields based on the red asterisk pattern. The tab blocks get flattened into `requestBody` and `responses` objects. The only part that doesn't work automatically is multi-tab responses, which is its own problem.
+**The fix:** Claude handles the stripping correctly when given a representative sample and a clear target format. The `required` array in each request body picks up the right fields based on the red asterisk pattern. Claude flattens the tab blocks into `requestBody` and `responses` objects. The only part that doesn't work automatically is multi-tab responses, which is its own problem.
 
 ## Problem 3: Multiple response tabs collapse into one example
 
@@ -107,7 +107,7 @@ responses:
 
 ## Problem 4: Inline JSON comments break the schema
 
-The source JSON examples had inline comments carrying real information:
+The source JSON examples had inline comments carrying information:
 
 ```json
 {
@@ -118,7 +118,7 @@ The source JSON examples had inline comments carrying real information:
 
 JSON doesn't support comments. Leaving them in an `example:` block breaks schema validation. Dropping them means losing the deprecation note and the behavioral explanation.
 
-**The fix:** strip the comments from the `example:` block and move the text to `x-comment` on the corresponding schema property. It's an extension field, not part of the OpenAPI spec, but Mintlify passes extension fields through to the rendered output.
+**The fix:** strip the comments from the `example:` block and move the text to `x-comment` on the corresponding schema property. `x-comment` is an extension field outside the OpenAPI spec. Mintlify passes extension fields through to the rendered output.
 
 ```yaml
 onlyIsolated:
@@ -129,7 +129,7 @@ marginMode:
   x-comment: '"strictIsolated" means margin cannot be removed, "noCross" means only isolated margin allowed'
 ```
 
-That said, `x-comment` is invisible in other renderers. If the reference ever moves platforms, that information disappears. The cleaner long-term approach is to convert those comments to proper `description` values on each schema property.
+But `x-comment` is invisible in other renderers. If the reference ever moves platforms, that information disappears. The better long-term approach is to convert those comments to proper `description` values on each schema property.
 
 ## Problem 5: Mintlify enforces strict string quoting in example blocks
 
@@ -137,7 +137,7 @@ That said, `x-comment` is invisible in other renderers. If the reference ever mo
 This was the problem that took the most iteration. Mintlify requires every string value inside `example:` and `value:` blocks to be explicitly double-quoted. Numbers, booleans, and `null` stay bare. When this breaks, Mintlify often renders an empty page with no error message rather than surfacing a parse error.
 </Callout>
 
-A value like `"A"` (used as the ask/sell side indicator) parses as the bare letter `A` in YAML when unquoted. A hex address like `0xa166e3fa...` starts with `0x` and can be misread by some parsers. The output I ended up with still has one slip: the candle snapshot example has `"s": BTC` with `BTC` unquoted. It doesn't break rendering because `BTC` isn't a YAML special value, but it's the kind of inconsistency that accumulates when quoting is left to the model.
+A value like `"A"` (used as the ask/sell side indicator) parses as the bare letter `A` in YAML when unquoted. A hex address like `0xa166e3fa...` starts with `0x` and can be misread by some parsers. The output I ended up with still has one miss: the candle snapshot example has `"s": BTC` with `BTC` unquoted. It doesn't break rendering because `BTC` isn't a YAML special value, but quoting left to the model produces inconsistencies like this one.
 
 **The fix:** tell the model to use a custom PyYAML `SafeDumper` that forces double-quoting on all string values when generating the schema:
 
@@ -196,7 +196,7 @@ Both fixes belong in the prompt as explicit rules, since the model doesn't relia
 
 Some fields in the source had two valid types that the model didn't always catch. The `oid` parameter on the order status endpoint accepts either a `uint64` integer or a 16-byte hex string. The response itself has two shapes: one when the order exists and one when it doesn't.
 
-These map cleanly to `oneOf` once identified:
+These map directly to `oneOf` once identified:
 
 ```yaml
 oid:
@@ -211,7 +211,7 @@ oid:
 
 ## How to replicate this
 
-Drop your markdown API file into Claude along with the prompt below. That's the entire process. The prompt covers the structural decisions, the Mintlify-specific YAML rules, and the Python generation script. If your source schema has quirks not mentioned here, add them to the prompt directly. The more specific you are about edge cases in your source format, the less cleanup you'll need afterward.
+Drop your markdown API file into Claude along with the prompt below. That's the entire process. The prompt covers the structural decisions, the Mintlify-specific YAML rules, and the Python generation script. If your source schema has quirks not mentioned here, add them to the prompt directly. The more specific you are about edge cases in your source format, the less editing you'll need afterward.
 
 ```md
 Convert the provided Markdown API reference into a valid OpenAPI 3.1.0 YAML file
@@ -267,12 +267,12 @@ sort_keys=False`. Then validate:
 
 ## Final words
 
-The path fragment pattern for single-URL APIs is the first thing to get right. Without it, Mintlify gives you an empty sidebar rather than an error. After that, get the quoting enforced programmatically before previewing anything. Mintlify's rendering failures for malformed examples are almost never explicit, and tracking down which operation caused a missing page is tedious.
+The path fragment pattern for single-URL APIs is the first thing to set up. Without it, Mintlify gives you an empty sidebar and no error. After that, get the quoting enforced programmatically before previewing anything. Mintlify's rendering failures for malformed examples are almost never explicit, and tracking down which operation caused a missing page takes time.
 
 The overall approach works well as an AI-assisted task. The model handles the structural translation reliably once the edge cases are spelled out. What it doesn't catch on its own is Mintlify-specific rendering quirks, and most of the prompt above is exactly that.
 
-After this first run I reused the prompt on two more single-URL APIs (one perpetuals, one spot), both with the same quoting script. Each one rendered cleanly in Mintlify's preview on the first try.
+After this first run I reused the prompt on two more single-URL APIs (one perpetuals, one spot), both with the same quoting script. Each one rendered correctly in Mintlify's preview on the first try.
 
-That said, the quoting script is the part that ages the worst: Mintlify may fix its parser, and when it does, half these fixes will become unnecessary. The path-fragment trick and the `oneOf` modeling will stay. 
+The quoting script depends on Mintlify's current parser. If Mintlify fixes it, half these fixes will become unnecessary. The path-fragment trick and the `oneOf` modeling will stay. 
 
-If a quirk not covered here breaks your migration, the prompt probably needs another rule, and I'd rather add it to the prompt than have you patch around it.
+If a quirk not covered here breaks your migration, the prompt probably needs another rule.

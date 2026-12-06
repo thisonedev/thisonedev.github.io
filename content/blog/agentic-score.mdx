@@ -1,23 +1,23 @@
 ---
-title: Pushing the barriers of the Mintlify Agent Score
-description: "Pushing the Mintlify Agent Score from 73 to 93 on a static Fumadocs site"
+title: Raising the Mintlify Agent Score
+description: "Raising the Mintlify Agent Score from 73 to 93 on a static Fumadocs site"
 date: 2026-06-28
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Steps, Step } from 'fumadocs-ui/components/steps';
 
-I spent this Friday night with one goal in mind: get a Grade A on the Mintlify Agent Score for the site I manage. That is the score [AFDocs](https://www.mintlify.com/score) runs against any docs site to measure how well AI agents can actually use it.
+I spent this Friday night with one goal in mind: get a Grade A on the Mintlify Agent Score for the site I manage. That is the score [AFDocs](https://www.mintlify.com/score) runs against any docs site to measure how well AI agents can use it.
 
-The site is the Fumadocs portfolio you are reading this on, hosted on `thisonedev.github.io` as a static export with no server runtime behind it. Pages live as MDX files in the repo. I started at 73 and finished at 93 the same night. This post is the actual work, including the two changes that briefly pushed the score back down before I figured out why.
+The site is the Fumadocs portfolio you are reading this on, hosted on `thisonedev.github.io` as a static export with no server runtime behind it. Pages live as MDX files in the repo. I started at 73 and finished at 93 the same night. This post covers the work, including the two changes that briefly lowered the score before I figured out why.
 
 ## Why a technical writer should care about the Agent Score
 
-The framing that pushed me to take the score seriously is on the [Mintlify Agent Score page](https://www.mintlify.com/score) itself, and it captures the situation cleanly:
+The framing that made me take the score seriously is on the [Mintlify Agent Score page](https://www.mintlify.com/score) itself:
 
 > The new age of documentation isn't written for just humans anymore, it's written for the agents they send ahead. Your docs have two readers now, the developer and the agent they sent ahead. Agents read at machine speed and skip past pages they can't parse.
 
-That is the pitch, and it is the part most docs teams are still ignoring. A developer hitting a 404 will click the back button. An agent hitting the same page gets dropped from the session, and the model picks another source.
+A developer hitting a 404 will click the back button. An agent hitting the same page drops that source, and the model picks another one.
 
 [AFDocs](https://www.mintlify.com/score) turns that intuition into a checklist. The Agent Score crawls your site the way an agent would and runs around thirty checks, then reports back what is missing. Most of the checks map to specific files or metadata that either exist on the site or do not.
 
@@ -25,11 +25,11 @@ The score is just a summary. AFDocs gives you the failing check with the file or
 
 ## Why I did this on my own portfolio
 
-Three reasons, and they all came up against my own portfolio first.
+I had three reasons.
 
-1. I wanted to sharpen a skill that does not yet sit in most job descriptions. The agent-readiness checklist is a real skill set, on the same level as knowing how to write a clean OpenAPI spec or structure a release notes page. The only way I have ever made any technical writing skill automatic is to run the workflow end to end on something that ships, and my own portfolio was the cheapest surface I had.
-2. I wanted to stay current. Mintlify and Fumadocs are both moving fast on this, and so is AFDocs. The recommendations that worked six months ago are not always the recommendations that work now, and building this against my own site keeps me honest about what I am telling clients to do.
-3. I wanted to dogfood the workflow. A portfolio site for a technical writer is the ideal surface to test agent-readiness claims on. If I cannot make my own portfolio score well, I have no business telling a protocol team how to make theirs.
+1. I wanted to practice a skill that does not yet sit in most job descriptions. The agent-readiness checklist is a skill set on the same level as knowing how to write an OpenAPI spec or structure a release notes page. The only way I have ever made any technical writing skill automatic is to run the workflow end to end on a live project, and my own portfolio was the cheapest one I could use.
+2. I wanted to stay current. Mintlify and Fumadocs are both changing quickly, and so is AFDocs. The recommendations that worked six months ago are not always the recommendations that work now, and doing this work myself lets me test what I tell clients to do.
+3. I wanted to use the workflow on my own work. A technical writer's portfolio is a good place to test agent-readiness claims. If I cannot raise my own score, I cannot credibly tell a protocol team how to make theirs.
 
 ## Where 73 was
 
@@ -37,73 +37,73 @@ By the time I started caring about the score, the site already had 60+ MDX pages
 
 It did not have `llms.txt`, `llms-full.txt`, `skill.md`, or any structured agent manifest. It did not serve Markdown on the wire for any path. The sitemap's `<loc>` entries were inconsistent with the page list. None of these were hard problems to fix. They were files the site had never generated.
 
-The 73→93 path split into two parts. Most of the points came from cleaning up the OpenAPI rendering and fixing redirect loops, then getting the sitemap and the page list to agree. None of that was agent-readiness work. It was the prerequisite for any of the checks to even register. That work is its own post. The rest was the smaller agent-readiness work on top of it, five problems I hit and how I solved each one.
+The 73→93 path split into two parts. Most of the points came from fixing the OpenAPI rendering and the redirect loops, then getting the sitemap and the page list to agree. None of that was agent-readiness work. It was the prerequisite for any of the checks to even register. That work is its own post. The rest was the smaller agent-readiness work on top of it, five problems I hit and how I solved each one.
 
 ## Problem 1: nothing on the site advertised itself to agents
 
 AFDocs has four discovery checks: `llms.txt`, `llms-full.txt`, `skill.md`, and an agent manifest at `.well-known/`. None of those existed. Each one is a small file, but they need to agree on a few things, especially the URLs.
 
-`llms.txt` lists every page as a Markdown link. `llms-full.txt` is the same plus the full body of every page concatenated. `skill.md` describes the site's shape so an agent can decide whether to engage. The agent manifest is structured metadata following a protocol Mintlify pushes.
+`llms.txt` lists every page as a Markdown link. `llms-full.txt` is the same plus the full body of every page concatenated. `skill.md` describes the site's structure so an agent can decide whether to engage. The agent manifest is structured metadata following a protocol Mintlify promotes.
 
-All four need to share a single URL builder, or coverage checks start disagreeing with each other the moment a page gets added. Step 1 builds all four files together, including that URL builder.
+All four need to share a single URL builder, or coverage checks start disagreeing with each other the moment you add a page. Step 1 builds all four files together, including that URL builder.
 
 ## Problem 2: agents could not get the raw Markdown for any page
 
 AFDocs wants to fetch the raw Markdown for any page with the correct `text/markdown` content type, so an agent can skip the HTML→Markdown guessing step.
 
-On a Fumadocs site, the cleanest way to do that is a single catch-all route that returns the MDX source. The Fumadocs source object already knows how to render any page to text, so the route dispatches by URL shape and writes the body.
+On a Fumadocs site, the simplest way to do that is a single catch-all route that returns the MDX source. The Fumadocs source object already knows how to render any page to text, so the route dispatches by URL shape and writes the body.
 
-Two subtleties caught me out. The static site export creates the route directory but does not always write the `.md` sibling file, so a postbuild script has to spin up `next dev` and fetch each page's MD URL, then write the body to disk. A crawler that appends `.md` to the HTML URL it landed on still expects a working response, so the same postbuild script mirrors each file to the matching public path, closing both checks at once. Step 2 builds the route. Step 3 sets up the mirror.
+I hit two problems here. The static site export creates the route directory but does not always write the `.md` sibling file, so a postbuild script has to spin up `next dev` and fetch each page's MD URL, then write the body to disk. A crawler that appends `.md` to the HTML URL it ended up on still expects a working response, so the same postbuild script mirrors each file to the matching public path, closing both checks at once. Step 2 builds the route. Step 3 sets up the mirror.
 
 ## Problem 3: the sitemap and `llms.txt` disagreed on which URLs to use
 
-The sitemap I shipped first listed each page's HTML URL as the `<loc>`. AFDocs was happy enough with that, but coverage was weak because `llms.txt` was using Markdown URLs and the two files did not line up.
+The first sitemap I deployed listed each page's HTML URL as the `<loc>`. AFDocs accepted that, but coverage was weak because `llms.txt` was using Markdown URLs and the two files did not line up.
 
-I tried the "cleaner" version next: HTML canonical URLs in `<loc>` with `xhtml:link` Markdown alternates. That looked tidier. It broke the coverage check, because AFDocs was now seeing two different sets of "real" URLs depending on which file it picked.
+I tried the conventional version next: HTML canonical URLs in `<loc>` with `xhtml:link` Markdown alternates. That looked tidier. It broke the coverage check, because AFDocs was now seeing two different sets of URLs depending on which file it picked.
 
 I made the two files agree. The sitemap now lists the Markdown URL as the `<loc>`, and `llms.txt` uses the same URL. The HTML pages still exist at their canonical URLs, and the Markdown URL resolves to the same content. AFDocs accepts this, so coverage went back to 100% and has stayed there. Step 4 contains the full route.
 
-Same URL format in `llms.txt` and the sitemap, and AFDocs treats them as one set of real URLs. The strictly correct format would be HTML in `<loc>` with Markdown alternates. The format that actually works is the one the rest of the system also uses.
+With the same URL format in `llms.txt` and the sitemap, AFDocs treats them as one set of URLs. The strictly correct format would be HTML in `<loc>` with Markdown alternates. The format that works is the one the rest of the system uses.
 
-## Problem 4: the LLMS directive kept falling out of the agent's view
+## Problem 4: the LLMS directive sat too deep in the page
 
 The LLMS directive is a small blockquote AFDocs expects near the top of every page, pointing at `llms.txt` and `llms-full.txt`. AFDocs treats it as the agent-readable "you are here" marker. If it sits too deep in the HTML stream, the check warns even when the directive is technically present.
 
 On the site, the directive lives in `app/layout.tsx` inside a `<blockquote className="sr-only">`. The first version placed it inside the `#content-area` div. That put it after `<RootProvider>` and any header component, so AFDocs measured its position at roughly 2.7% on `/`, 17.4% on `/blog/`, and 4.9% on `/portfolio/`. Two of those were under the threshold. `/blog/` was not.
 
-I tried to fix `/blog/` by reordering the page's `<header>` and `<article>` using CSS grid, which moved the h1 from 32% to 19% but also pushed the LLMS directive deeper in the DOM. The directive check went from pass to warning.
+I tried to fix `/blog/` by reordering the page's `<header>` and `<article>` using CSS grid, which moved the h1 from 32% to 19% but also moved the LLMS directive deeper in the DOM. The directive check went from pass to warning.
 
-Migrate the blockquote out of `#content-area` to be a direct child of `<body>`. It then sits earlier in the HTML stream on every page regardless of how the inner layout wraps things. Step 5 covers the exact placement.
+The fix was to move the blockquote out of `#content-area` and make it a direct child of `<body>`. It then sits earlier in the HTML stream on every page regardless of how the inner layout wraps things. Step 5 covers the exact placement.
 
 ## Problem 5: `llms-full.txt` had grown past agent truncation limits
 
 `llms-full.txt` started as a small dump and ended up at 741KB once the portfolio had 60+ pages. The discovery check still passed, because AFDocs could find the file at both `/llms-full.txt` and `/.well-known/llms-full.txt`. The size check was a different story.
 
-Claude Code's web fetch pipeline truncates at roughly 100KB of text before the summarization model ever sees it. Most other agent platforms are similar. The agent docs spec puts the threshold at around 100K. Under 50K is comfortable; over 100K is a fail. The middle range is risky. At 741KB my agents saw roughly the first 13% of the file. That covered a couple of headers and the early docs; everything past the first 13% was invisible.
+Claude Code's web fetch pipeline truncates at roughly 100KB of text before the summarization model ever sees it. The agent docs spec puts the threshold at around 100K. Under 50K is comfortable; over 100K is a fail. The middle range is risky. At 741KB my agents saw roughly the first 13% of the file. That covered a couple of headers and the early docs; everything past the first 13% was invisible.
 
 A root `llms-full.txt` becomes a small index pointing at per-section files (`/llms-full.txt/case-studies.md`, `/llms-full.txt/chainlink.md`, etc.), each under 50K characters. Once an agent reads the index and picks the section, it fetches only that file. Coverage goes back to 100%, and the per-section files stay under the truncation line. Step 6 builds the splitter.
 
 ## What did not survive
 
-Two changes I shipped dropped the score instead of raising it, both while trying to push past 93.
+Two changes I deployed dropped the score instead of raising it, both while trying to get past 93.
 
-The `/blog/` rebuild from Problem 4 dropped the score because the reorder moved the h1 closer to the top, but it also moved the LLMS directive out of position in the same deploy. I shipped two adjustments at once, both with side effects. The right move was the rebuild first, wait for a rescan, then decide whether the directive move was worth the regression.
+The `/blog/` rebuild from Problem 4 dropped the score because the reorder moved the h1 closer to the top, but it also moved the LLMS directive out of position in the same deploy. I made two adjustments at once, both with side effects. The right move was the rebuild first, wait for a rescan, then decide whether the directive move was worth the regression.
 
-A static MCP manifest dropped the score too. AFDocs's MCP check wants to find an MCP server at an expected endpoint, which on the surface sounded like a job for a static JSON file declaring the server. I wrote a `.well-known/mcp.json` with the standard metadata and pointed it at a fictional endpoint. AFDocs did not change the score. I should have seen that coming. The check probes for real JSON-RPC behavior: initialize and listTools calls against an actual endpoint. A static manifest pointing at a fictional endpoint leaves the probe unanswered, because the probe wants the server to do something.
+A static MCP manifest dropped the score too. AFDocs's MCP check wants to find an MCP server at an expected endpoint, which sounded like a job for a static JSON file declaring the server. I wrote a `.well-known/mcp.json` with the standard metadata and pointed it at a fictional endpoint. AFDocs did not change the score. I should have seen that coming. The check probes for working JSON-RPC behavior: initialize and listTools calls against a working endpoint. A static manifest pointing at a fictional endpoint leaves the probe unanswered, because the probe wants the server to do something.
 
 ## Why 93 is the ceiling on GitHub Pages
 
 The remaining 7 points split between recoverable work and the static-host ceiling.
 
-The recoverable work is more of the same. It splits across tightening the content start position on a couple of pages, and reducing the gap between rendered Markdown and source HTML on the one page that still has a parity warning. Adding per-section files for `llms-full.txt` so the whole corpus is visible to agents is the third lever. Small adjustments like that. Pushing these would probably take the score into the mid-90s.
+The recoverable work is more of the same. It splits across tightening the content start position on a couple of pages, and reducing the gap between rendered Markdown and source HTML on the one page that still has a parity warning. Adding per-section files for `llms-full.txt` so the whole corpus is visible to agents is the third option. Doing these would probably take the score into the mid-90s.
 
 The static-host ceiling is two checks that fail by design. Content Negotiation wants the server to respond with `text/markdown` when an agent sends `Accept: text/markdown`, which means swapping the content type header based on what the client asked for. GitHub Pages serves files with the content type they were uploaded as, and there is no hook to change that. The MCP Server check wants the same kind of dynamic behavior, a JSON-RPC endpoint that responds to the MCP protocol.
 
-The two practical ways out are a custom domain pointed at Cloudflare with a Worker that does Accept-header routing and exposes an MCP endpoint, or moving the deployment to Netlify or Cloudflare Pages where edge functions handle both. Either path is real infrastructure work. I am leaving the score at 93 for now because the project is a portfolio site, and a portfolio should use the platform it documents. Spinning up a Worker just to score one point higher on a benchmark would push against that principle.
+The two practical ways out are a custom domain pointed at Cloudflare with a Worker that does Accept-header routing and exposes an MCP endpoint, or moving the deployment to Netlify or Cloudflare Pages where edge functions handle both. Either path is infrastructure work. I am leaving the score at 93 for now because the project is a portfolio site, and a portfolio should use the platform it documents. Spinning up a Worker only to score one point higher on a benchmark would go against that principle.
 
 ## How to replicate this on a Fumadocs site
 
-I would build it in this order if I were starting over. Each step is small enough to ship and rescan between. Replace `SITE` constants and file paths with your own site's values as you go, and update URL prefixes to match.
+I would build it in this order if I were starting over. Each step is small enough to publish and rescan between. Replace `SITE` constants and file paths with your own site's values as you go, and update URL prefixes to match.
 
 <Steps>
 <Step>
@@ -183,7 +183,7 @@ Drop `skill.md` into `public/` and write a `public/.well-known/agent-card.json` 
 ```
 
 <Callout type="info">
-  Mintlify generates all four of these automatically as soon as you flip the agent discovery toggle in the dashboard. Fumadocs does not. You build them by hand.
+  Mintlify generates all four of these automatically as soon as you turn on the agent discovery toggle in the dashboard. Fumadocs does not. You build them by hand.
 </Callout>
 </Step>
 <Step>
@@ -282,7 +282,7 @@ function buildEntries(): SitemapEntry[] {
 }
 ```
 
-Sharing the URL builder across `lib/llms-txt.ts` and `app/sitemap.xml/route.ts` is what keeps coverage stable. If one file gets updated and the other does not, AFDocs immediately flags it.
+Sharing the URL builder across `lib/llms-txt.ts` and `app/sitemap.xml/route.ts` is what keeps coverage stable. If you update one file and not the other, AFDocs immediately flags it.
 </Step>
 <Step>
 ### Place the LLMS directive as a direct child of `<body>`
@@ -384,22 +384,22 @@ Run a rescan after this lands. The size check on the root `llms-full.txt` flips 
 <Step>
 ### Rescan and stop
 
-Push and rescan, then stop chasing. If the agent score is in the low 90s on a static host, the marginal point costs more time than it is worth. Either accept that as the ceiling or move to a host with edge functions.
+Push and rescan, then stop. If the agent score is in the low 90s on a static host, each extra point costs more time than it is worth. Either accept that as the ceiling or move to a host with edge functions.
 </Step>
 </Steps>
 
-## Mintlify vs Fumadocs: the honest comparison
+## Mintlify vs Fumadocs
 
-Mintlify is easier for this entire checklist. Most of the agent-readiness files (`llms.txt`, `llms-full.txt`, `skill.md`, `.well-known/agent-card.json`) are auto-generated as soon as you flip the toggle in the dashboard. The `.md` mirrors are automatic. The LLMS directive is rendered automatically. The only checks Mintlify does not handle out of the box are Content Negotiation and MCP Server, both of which it proxies through its own edge anyway.
+Mintlify is easier for this entire checklist. Most of the agent-readiness files (`llms.txt`, `llms-full.txt`, `skill.md`, `.well-known/agent-card.json`) are auto-generated as soon as you turn the toggle on in the dashboard. The `.md` mirrors are automatic. The LLMS directive is rendered automatically. The only checks Mintlify does not handle by default are Content Negotiation and MCP Server, both of which it proxies through its own edge.
 
-Fumadocs gives you the building blocks and trusts you to assemble the agent-readiness layer yourself. That is more work, but it also means you control the URL format and directive placement directly, with the sitemap shape as a third lever. For a portfolio or a docs site with specific structural needs, the extra control is worth it. For a typical product docs site where Mintlify's defaults are good enough, Mintlify is the easier path and the path I would recommend to most teams.
+Fumadocs gives you the components, and you assemble the agent-readiness layer yourself. That is more work, but it also means you control the URL format and directive placement directly, with the sitemap format as a third thing you control. For a portfolio or a docs site with specific structural needs, the extra control is worth it. For a typical product docs site where Mintlify's defaults are good enough, Mintlify is the easier path and the path I would recommend to most teams.
 
-The agent discovery files are where the easy points live, and they are an afternoon of work. `llms.txt` lists every page as a Markdown link, and `llms-full.txt` dumps the same source into one file. The third file, `skill.md`, describes the site's shape so an agent can decide whether to engage. After that, the Markdown export route and the sitemap fix are each safe to ship on their own. Together those changes should land a Fumadocs or Docusaurus site in the low 90s.
+The agent discovery files come first because they take the least work. `llms.txt` lists every page as a Markdown link, and `llms-full.txt` dumps the same source into one file. The third file, `skill.md`, describes the site's structure so an agent can decide whether to engage. After that, the Markdown export route and the sitemap fix are each safe to publish on their own. Together those changes should put a Fumadocs site in the low 90s.
 
-One thing that catches people after the easy points: `llms-full.txt` grows with the corpus, and once it crosses 50K characters agents start truncating it. Split it by section before it crosses 100K. A 60-page portfolio was already at 741K in my case, which meant agents saw roughly the first 13%. Step 6 covers the split.
+One problem shows up after the discovery files: `llms-full.txt` grows with the corpus, and once it crosses 50K characters agents start truncating it. Split it by section before it crosses 100K. A 60-page portfolio was already at 741K in my case, which meant agents saw roughly the first 13%. Step 6 covers the split.
 
-The two checks worth ignoring are Content Negotiation and MCP Server, unless the project already has the infrastructure for them. A static manifest hack for MCP was tried and rejected by AFDocs. A static Accept-header router does not exist by definition. Both want a runtime in front of the site.
+The two checks worth ignoring are Content Negotiation and MCP Server, unless the project already has the infrastructure for them. A static manifest for MCP was tried and rejected by AFDocs. A static Accept-header router does not exist by definition. Both want a runtime in front of the site.
 
-The one trap I did not see coming was the LLMS directive. Place it as a direct child of `<body>` on day one and you will save yourself an afternoon of debugging why a check is at "warning" when the file is sitting right there in the source. The check measures DOM position against the full HTML stream. Presence alone in the source file leaves the directive in the warning zone.
+The LLMS directive was the one problem I did not see coming. Place it as a direct child of `<body>` on day one and you will avoid debugging why a check is at "warning" when the file is in the source. The check measures DOM position against the full HTML stream. Presence alone in the source file leaves the directive in the warning zone.
 
-The static-host ceiling is real, and the right answer for a portfolio is to leave it there. What I'd pay closer attention to is whether AFDocs adds more runtime-required checks before the protocol docs community adjusts.
+For a portfolio on a static host, the right answer is to leave the score at 93.

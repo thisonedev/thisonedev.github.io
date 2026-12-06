@@ -311,7 +311,7 @@ paths:
                 API &amp; SDK References
               </h3>
               <p>
-                Structured and tied to real request/response examples. Developers find
+                Structured and tied to request/response examples. Developers find
                 what they need without reading everything.
               </p>
               <ul className="text-xs list-disc list-inside mt-8 space-y-1">
@@ -368,7 +368,7 @@ import config from "../config";
                 with no guessing from incomplete snippets.
               </p>
               <ul className="text-xs list-disc list-inside mt-8 space-y-1">
-                <li>Clean and structured CLIs</li>
+                <li>Structured CLIs</li>
                 <li>GitHub-hosted sample repos</li>
                 <li>Environment setup &amp; troubleshooting</li>
                 <li>Annotated source code</li>
