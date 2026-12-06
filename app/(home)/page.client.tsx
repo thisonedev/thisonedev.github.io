@@ -168,7 +168,7 @@ export function Writing({
         What I write
       </h2>
       <p className="text-center mb-8 mx-auto w-full max-w-[800px]">
-        From low-level API references to end-to-end integration tutorials with real, runnable code
+        I write low-level API references and end-to-end integration tutorials with tested and runnable code
         at every step.
       </p>
       <div className="flex justify-center items-center gap-4 text-fd-muted-foreground mb-6">
@@ -225,7 +225,7 @@ const PROCESS_STEPS = [
   {
     number: '05',
     title: 'Publish',
-    description: 'Ship through CI, add to changelog, schedule follow-up review cycle.',
+    description: 'Publish through CI, add to changelog, schedule follow-up review cycle.',
   },
 ];
 

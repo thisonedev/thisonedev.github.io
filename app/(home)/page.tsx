@@ -244,7 +244,7 @@ function WorkSamples() {
           Documentation built for both humans and agents
         </h3>
         <p className="mb-4">
-          Every sample in my portfolio includes working code, verified output, and context
+          All samples include reusable code, verified output, and context
           explaining the decisions behind it.
         </p>
         <p className="mb-6">
@@ -311,7 +311,7 @@ paths:
                 API &amp; SDK References
               </h3>
               <p>
-                Structured, scannable, and tied to real request/response examples. Developers find
+                Structured and tied to real request/response examples. Developers find
                 what they need without reading everything.
               </p>
               <ul className="text-xs list-disc list-inside mt-8 space-y-1">
@@ -364,8 +364,8 @@ import config from "../config";
                 CLIs &amp; Sample Apps
               </h3>
               <p>
-                Runnable code. I build minimal working apps so the reader can clone, run, and adapt
-                rather than guess from incomplete snippets.
+                Runnable code. I build minimal working apps that the reader can clone, run, and adapt,
+                with no guessing from incomplete snippets.
               </p>
               <ul className="text-xs list-disc list-inside mt-8 space-y-1">
                 <li>Clean and structured CLIs</li>
@@ -434,8 +434,8 @@ contract FlightAwareChainlink is ChainlinkClient {
                 Guides &amp; Tutorials
               </h3>
               <p>
-                End-to-end narratives that take a developer from zero to working integration.
-                Concept first, code second, troubleshooting throughout.
+                End-to-end narratives that take a developer to a working integration.
+                Concept first, then code, with troubleshooting throughout.
               </p>
               <ul className="text-xs list-disc list-inside mt-8 space-y-1">
                 <li>Use-case walkthroughs (wallet, exchange, bridge)</li>
@@ -458,31 +458,31 @@ const caseStudies = [
     client: 'OMG Network',
     category: 'L2 Infrastructure · Docs-as-code · Samples App · Product Spec',
     headline: 'Integration time: 2 hours → 3 minutes',
-    body: `OMG Network's Plasma-chain docs couldn't keep pace with an actively shipping protocol and partners had no single path through an integration. I rebuilt the Docusaurus portal on a docs-as-code workflow, built a JavaScript samples app covering every omg-js operation, wrote end-to-end use-case guides for exchanges and wallets (cutting integration time 60-70%), and authored the Community Points Engine technical specification, which received the highest ranking in Reddit's Great Scaling Bake-Off.`,
+    body: `OMG Network's Plasma-chain docs couldn't keep pace with a protocol under active development and partners had no single path through an integration. I rebuilt the Docusaurus portal on a docs-as-code workflow, built a JavaScript samples app covering every omg-js operation, wrote end-to-end use-case guides for exchanges and wallets (cutting integration time 60 to 70%), and authored the Community Points Engine technical specification, which received the highest ranking in Reddit's Great Scaling Bake-Off.`,
     href: '/portfolio/case-studies/omg-network/',
   },
   {
     icon: BookOpenIcon,
     client: 'Chainlink',
     category: 'Developer Portal · Guides & Tutorials · Community',
-    headline: 'Support volume down 30–40%',
-    body: `Chainlink's portal was a closed Read the Docs site with no path for community contributions. I helped migrate it to an open-source Eleventy site, then shipped integration guides for every new data feed and automation feature as they landed: price and data feeds, L2 sequencer health, job requests, and Automation upkeep. I also embedded in hackathons and Discord to feed developer friction back into the docs rather than answering the same questions one at a time.`,
+    headline: 'Support volume down 30 to 40%',
+    body: `Chainlink's portal was a closed Read the Docs site with no path for community contributions. I helped migrate it to an open-source Eleventy site, then wrote integration guides for every new data feed and new features as ther were released: price and data feeds, L2 sequencer health, job requests, Automation upkeep, etc. I also participated during hackathons and Discord to feed developer friction back into the docs rather than answering the same questions one at a time.`,
     href: '/portfolio/case-studies/chainlink/',
   },
   {
     icon: TerminalIcon,
     client: 'Myria',
     category: 'SDK References · Sample App · Developer Portal',
-    headline: 'Partner integration time dropped 70–80%',
-    body: `Myria had no public developer documentation when I joined. Partners depended entirely on direct access to the engineering team. I built the portal from scratch, including SDK references, a Stark key SDK helper, a TypeScript samples app with runnable examples for every core flow, and a quickstart for new partners. Within weeks of launch, high-profile partners including AB de Villiers and LeapBlock Studios had integrated.`,
+    headline: 'Partner integration time dropped 70 to 80%',
+    body: `Myria had no public developer documentation when I joined. Partners depended entirely on direct access to the engineering team. I built the portal from scratch, including SDK references, a Stark key SDK helper, a TypeScript samples app with runnable examples for every core flow, and a quickstart for new partners. Within the first few weeks, the portal attracted partners including AB de Villiers, LeapBlock Studios, and Crystal of Fate.`,
     href: '/portfolio/case-studies/myria/',
   },
   {
     icon: FileTextIcon,
     client: 'Paytomat',
     category: 'Content Strategy · API Docs · POS Integrations',
-    headline: 'Audience engagement up 35–45% in the first few weeks',
-    body: `Paytomat built crypto POS infrastructure for merchants and needed to build an audience around it while simultaneously managing API docs for live integrations with NCR, Poster, and 1C. I ran the content strategy that grew engagement, contributed to two whitepapers that opened doors with non-technical clients (increasing interest by 30–40%), and kept the Console Panel REST API documentation accurate across three concurrent partner integrations. I also represented Paytomat at Malaysia's MaGIC Accelerator Program.`,
+    headline: 'Audience engagement up 35 to 45% in the first few weeks',
+    body: `Paytomat built crypto POS infrastructure for merchants and needed to build an audience around it while simultaneously managing API docs for live integrations with NCR, Poster, and 1C. I ran the content strategy that grew engagement, contributed to two whitepapers that raised interest among non-technical clients by 30 to 40%, and kept the Console Panel REST API documentation accurate across three concurrent partner integrations. I also represented Paytomat at Malaysia's MaGIC Accelerator Program and numerous conferences for more than two years.`,
     href: '/portfolio/case-studies/paytomat/',
   },
 ];
@@ -498,7 +498,7 @@ function CaseStudies() {
           }),
         )}
       >
-        Case Studies
+        Case studies
       </h2>
 
       {caseStudies.map((study) => {
@@ -535,7 +535,7 @@ function CaseStudies() {
 function Toolchain() {
   const tools = [
     { name: 'Git & GitHub', description: 'Docs-as-code version control and PR reviews.' },
-    { name: 'MDX / Markdown', description: 'Rich content authoring with component embedding.' },
+    { name: 'MDX / Markdown', description: 'Content authoring with embedded components.' },
     { name: 'OpenAPI / Swagger', description: 'Spec-first API documentation and validation.' },
     { name: 'Docusaurus', description: 'Static doc sites for open-source and developer portals.' },
     { name: 'Mintlify', description: 'Modern hosted docs for API-first products.' },
@@ -564,10 +564,10 @@ function Toolchain() {
 
         <div className="w-full m-auto max-w-[500px] text-start shadow-xl p-4 bg-fd-card/80 backdrop-blur-md rounded-xl border shadow-black/50 dark:bg-fd-card/50">
           <h3 className={cn(headingVariants({ variant: 'h3', className: 'mb-3' }))}>
-            Docs-as-code, all the way down.
+            Docs as code.
           </h3>
           <p className="text-sm mb-4 text-fd-muted-foreground">
-            Every doc I produce lives in version control, ships through CI, and is reviewed like
+            Every doc I produce lives in version control, is published through CI, and is reviewed like
             code. Documentation stays in sync with the product.
           </p>
           <Link
@@ -591,7 +591,7 @@ function Toolchain() {
           Platforms I work with
         </h3>
         <p className="mb-8 text-fd-muted-foreground">
-          From static generators to hosted portals. I pick the right tool for your stack and
+          I work with static generators and hosted portals, and pick the right tool for your stack and
           constraints.
         </p>
         <div className="mt-auto flex flex-col gap-2 @container mask-[linear-gradient(to_bottom,white,transparent)]">
@@ -615,8 +615,8 @@ function Toolchain() {
           QA-like mindset
         </h3>
         <p className="mb-6 text-fd-muted-foreground">
-          Every API endpoint, CLI command, and code sample gets tested against a working environment
-          before it appears in the docs. If it doesn't run, it doesn't ship.
+          I test every API endpoint, CLI command, and code sample against a working environment
+          before it appears in the docs. If it doesn't run, it isn't published.
         </p>
         <ServerCodeBlock
           codeblock={{ title: 'createWallet.ts' }}
@@ -662,7 +662,7 @@ function Industries() {
       icon: TerminalIcon,
       name: 'API-first Startups',
       description:
-        'Developer portals, REST references, and onboarding flows for teams shipping fast.',
+        'Developer portals, REST references, and onboarding flows for fast-moving teams.',
     },
     {
       icon: BookOpenIcon,
@@ -681,7 +681,7 @@ function Industries() {
           }),
         )}
       >
-        Domains I Know
+        Domains I know
       </h2>
 
       {domains.map((d) => {
@@ -710,7 +710,7 @@ function ClosingCTA() {
         )}
         id="contact"
       >
-        Let's Work Together
+        Let's work together
       </h2>
 
       <div className={cn(cardVariants({ className: 'flex flex-col' }))}>
@@ -750,7 +750,7 @@ function ClosingCTA() {
         )}
       >
         <h2 className="text-3xl text-center font-extrabold font-mono uppercase mb-4 lg:text-4xl">
-          Great Docs = More Clients
+          Great docs = more clients
         </h2>
         <p className="text-center font-mono text-xs opacity-50 mb-8">
           and no, you can't automate everything yet.
