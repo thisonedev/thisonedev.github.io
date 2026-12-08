@@ -15,6 +15,10 @@ import Link from 'next/link';
 import { Marquee } from '@/app/(home)/marquee';
 import { Hero, PreviewImages, ProcessStrip, Writing } from '@/app/(home)/page.client';
 import { cn } from '@/lib/cn';
+import ChainlinkLogo from '../../content/images/logos/chainlink.png';
+import GnosisLogo from '../../content/images/logos/gnosis.png';
+import MyriaLogo from '../../content/images/logos/myria.png';
+import OmiseGoLogo from '../../content/images/logos/omisego.png';
 import KasimaImage from '../../content/images/reference-kasima.jpeg';
 import KhangImage from '../../content/images/reference-khang.jpeg';
 import PongImage from '../../content/images/reference-pong.jpeg';
@@ -96,7 +100,7 @@ export default function Page() {
           documentation developers use.
         </p>
 
-        <ToolStrip />
+        <LogoStrip />
 
         <Testimonials />
 
@@ -117,30 +121,26 @@ export default function Page() {
   );
 }
 
-function ToolStrip() {
-  const tools = [
-    'Git',
-    'MDX',
-    'Docs as Code',
-    'OpenAPI / Swagger',
-    'TypeScript',
-    'React',
-    'Solidity',
-    'Fumadocs',
-    'Mintlify',
-  ];
+const logos = [
+  { name: 'Gnosis', image: GnosisLogo, className: 'h-7' },
+  { name: 'Myria', image: MyriaLogo, className: 'h-6' },
+  { name: 'OmiseGO', image: OmiseGoLogo, className: 'h-8' },
+  { name: 'Chainlink', image: ChainlinkLogo, className: 'h-7' },
+];
 
+function LogoStrip() {
   return (
-    <div className="col-span-full flex flex-wrap gap-2">
-      {tools.map((tool) => (
-        <span
-          key={tool}
-          className="text-xs font-mono px-3 py-1.5 rounded-full border border-brand/30 bg-fd-card text-fd-muted-foreground"
-        >
-          {tool}
-        </span>
+    <ul className="col-span-full grid w-fit grid-cols-2 items-center gap-x-10 gap-y-6 sm:flex">
+      {logos.map((logo) => (
+        <li key={logo.name}>
+          <Image
+            src={logo.image}
+            alt={logo.name}
+            className={cn('w-auto opacity-60 dark:invert', logo.className)}
+          />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
@@ -537,6 +537,9 @@ function Toolchain() {
     { name: 'Git & GitHub', description: 'Docs-as-code version control and PR reviews.' },
     { name: 'MDX / Markdown', description: 'Content authoring with embedded components.' },
     { name: 'OpenAPI / Swagger', description: 'Spec-first API documentation and validation.' },
+    { name: 'TypeScript', description: 'Typed SDK references and runnable samples.' },
+    { name: 'React', description: 'Interactive components for docs sites.' },
+    { name: 'Solidity', description: 'Smart contract code in guides and tutorials.' },
     { name: 'Docusaurus', description: 'Static doc sites for open-source and developer portals.' },
     { name: 'Mintlify', description: 'Modern hosted docs for API-first products.' },
     { name: 'Fumadocs', description: 'Next.js-native documentation framework.' },
