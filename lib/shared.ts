@@ -12,3 +12,6 @@ export const gitConfig = {
   repo: 'thisonedev.github.io',
   branch: 'master',
 };
+
+/** Research pieces are still worj in progress. */
+export const researchPublished = false;

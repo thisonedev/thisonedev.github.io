@@ -1,6 +1,7 @@
 import type { Node } from 'fumadocs-core/page-tree';
 import { SPECS } from '@/lib/openapi';
 import { resolveIcon } from '@/lib/resolveIcon';
+import { researchPublished } from '@/lib/shared';
 
 /**
  * Sidebar tree for the portfolio section. Generates the OpenAPI
@@ -184,4 +185,6 @@ const toNode = (entry: PageEntry): Node =>
   }) as Node;
 
 /** Fumadocs page tree consumed by `<DocsLayout>`. */
-export const customTree: Node[] = sections.flatMap(omitSingleSection);
+export const customTree: Node[] = sections
+  .filter((s) => researchPublished || s.separator !== 'Research')
+  .flatMap(omitSingleSection);

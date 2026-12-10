@@ -5,7 +5,7 @@ import { openapiPlugin, openapiSource } from 'fumadocs-openapi/server';
 
 import { AGENT_DIRECTIVE_MD } from '@/lib/llms-txt';
 import { openapi } from '@/lib/openapi';
-import { docsContentRoute, docsImageRoute, docsRoute } from '@/lib/shared';
+import { docsContentRoute, docsImageRoute, docsRoute, researchPublished } from '@/lib/shared';
 
 const docsSource = docs.toFumadocsSource();
 const openapiFiles = await openapiSource(openapi, {
@@ -16,7 +16,10 @@ const openapiFiles = await openapiSource(openapi, {
 export const source = loader({
   baseUrl: docsRoute,
   source: {
-    files: [...docsSource.files, ...openapiFiles.files],
+    files: [
+      ...docsSource.files.filter((f) => researchPublished || !f.path.startsWith('research/')),
+      ...openapiFiles.files,
+    ],
   },
   plugins: [lucideIconsPlugin(), openapiPlugin()],
 });
