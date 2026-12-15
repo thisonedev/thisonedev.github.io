@@ -22,10 +22,6 @@ type Section = {
 /** Sections. Every named section renders with its separator, even if it has a single entry. */
 const sections: Section[] = [
   {
-    separator: 'Code Schools',
-    entries: [{ name: 'P2P Academy', url: '/portfolio/tether/academy', icon: 'GraduationCap' }],
-  },
-  {
     separator: 'API References',
     entries: Object.entries(SPECS).map(([slug, { title }]) => ({
       name: title,

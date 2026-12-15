@@ -33,6 +33,7 @@ const COMMON_QUERIES: { title: string; page: { url: string } }[] = [
   { title: 'Chainlink Case Study', page: { url: '/case-studies/chainlink' } },
   { title: 'Myria Case Study', page: { url: '/case-studies/myria' } },
   { title: 'Paytomat Case Study', page: { url: '/case-studies/paytomat' } },
+  { title: 'P2P Academy Case Study', page: { url: '/case-studies/p2p-academy' } },
 ];
 
 /** Drops the marketing homepage `/` from llms.txt + sitemap coverage. The React component on `/` has no MD counterpart, so including it tanks MD/HTML parity for crawlers. */
