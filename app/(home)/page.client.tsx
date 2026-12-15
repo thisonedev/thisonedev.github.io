@@ -110,7 +110,7 @@ export function Writing({
   return (
     <div className="col-span-full mt-6">
       <h2 className="mb-8 text-center font-head text-2xl font-bold tracking-tight lg:text-3xl">
-        What I <span className="bg-mark px-1.5 text-mark-ink">write</span>
+        What I write
       </h2>
       <p className="text-center mb-8 mx-auto w-full max-w-[800px]">
         I write low-level API references and end-to-end integration tutorials with tested and
@@ -178,7 +178,7 @@ export function ProcessStrip() {
   return (
     <div className="rounded-2xl border bg-fd-card shadow-lg p-6 md:p-8">
       <h2 className="mb-8 text-center font-head text-2xl font-bold tracking-tight lg:text-3xl">
-        How I <span className="bg-mark px-1.5 text-mark-ink">work</span>
+        How I work
       </h2>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-5">
         {PROCESS_STEPS.map((step, i) => (

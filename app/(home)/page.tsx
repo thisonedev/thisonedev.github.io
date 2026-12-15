@@ -24,6 +24,8 @@ import MyriaDark from '../../content/images/logos/myria-dark.png';
 import MyriaLight from '../../content/images/logos/myria-light.png';
 import OmiseGoDark from '../../content/images/logos/omisego-dark.png';
 import OmiseGoLight from '../../content/images/logos/omisego-light.png';
+import PaytomatDark from '../../content/images/logos/paytomat-dark.png';
+import PaytomatLight from '../../content/images/logos/paytomat-light.png';
 import PortraitImage from '../../content/images/portrait.webp';
 import KasimaImage from '../../content/images/reference-kasima.jpeg';
 import KhangImage from '../../content/images/reference-khang.jpeg';
@@ -32,8 +34,6 @@ import StephenImage from '../../content/images/reference-stephen.jpeg';
 import StoryImage from '../../content/images/story.png';
 
 const headFont = JetBrains_Mono({ subsets: ['latin'], variable: '--font-head-web' });
-
-const mark = 'box-decoration-clone bg-mark px-1.5 text-mark-ink';
 
 const headingVariants = cva('font-head font-bold tracking-tight text-balance', {
   variants: {
@@ -77,12 +77,12 @@ export default function Page() {
       {/* at least one screen tall, so the testimonials slider is out of sight on landing */}
       <div className="flex min-h-[calc(100svh-1rem)] flex-col">
         <div className="relative mx-auto flex w-full max-w-[1400px] flex-col overflow-hidden rounded-2xl border bg-fd-card md:min-h-[380px] md:flex-row">
-          <div className="relative flex flex-1 flex-col justify-center p-5 pb-2 md:p-12 md:pr-[280px]">
+          <div className="relative flex flex-1 flex-col justify-center p-5 md:p-12 md:pr-[280px]">
             <h1 className="mb-4 font-head text-[27px] leading-snug font-bold tracking-tight lg:text-4xl xl:text-5xl xl:leading-snug">
               Hi. I'm Dmytro!
               <br />I write developer docs&nbsp;for
               <br />
-              <span className={mark}>web3 and AI companies.</span>
+              web3 and AI companies.
             </h1>
             <p className="mb-6 font-mono text-sm text-fd-muted-foreground">
               5 clients · Fintech, L2s, Stablecoins
@@ -100,12 +100,12 @@ export default function Page() {
             src={PortraitImage}
             alt="Cartoon portrait of Dmytro"
             priority
-            className="pointer-events-none relative mr-4 mt-2 h-36 w-auto self-end md:absolute md:right-8 md:bottom-0 md:mt-0 md:mr-0 md:h-[340px]"
+            className="pointer-events-none absolute right-8 bottom-0 hidden h-[340px] w-auto md:block"
           />
         </div>
 
         <div className="grid flex-1 grid-cols-1 content-center gap-10 py-7 px-6 mx-auto w-full max-w-[1400px] md:px-12 lg:grid-cols-2 lg:py-10">
-          <p className="text-2xl tracking-tight leading-snug font-light col-span-full md:text-3xl xl:text-4xl">
+          <p className="text-2xl tracking-tight leading-snug font-light col-span-full md:text-2xl xl:text-3xl">
             Documentation engineer with 8+ years of experience across{' '}
             <span className="font-semibold">blockchain ecosystems</span>,{' '}
             <span className="font-semibold">payments</span>,{' '}
@@ -138,35 +138,68 @@ export default function Page() {
   );
 }
 
-// same order and colours as the X header
 const logos = [
-  { name: 'Gnosis', light: GnosisLight, dark: GnosisDark, className: 'h-5 sm:h-[30px]' },
-  { name: 'Myria', light: MyriaLight, dark: MyriaDark, className: 'h-[17px] sm:h-[26px]' },
-  { name: 'Chainlink', light: ChainlinkLight, dark: ChainlinkDark, className: 'h-[21px] sm:h-8' },
+  {
+    name: 'Gnosis',
+    stat: { value: '115k+', label: 'merchants' },
+    light: GnosisLight,
+    dark: GnosisDark,
+    className: 'h-5 sm:h-[30px]',
+  },
+  {
+    name: 'Chainlink',
+    stat: { value: '25 to 35%', label: 'dev engagement up' },
+    light: ChainlinkLight,
+    dark: ChainlinkDark,
+    className: 'h-[21px] sm:h-8',
+  },
+  {
+    name: 'Myria',
+    stat: { value: '70 to 80%', label: 'integration time down' },
+    light: MyriaLight,
+    dark: MyriaDark,
+    className: 'h-[17px] sm:h-[26px]',
+  },
   // the rings hang below "omise", so the logo moves down to put the lettering level with the others
   {
-    name: 'OmiseGO',
+    name: 'OMG Network',
+    stat: { value: 'Reddit Bake-Off', label: 'highest ranking' },
     light: OmiseGoLight,
     dark: OmiseGoDark,
     className: 'h-[23px] translate-y-[5px] sm:h-[35px] sm:translate-y-[7px]',
+  },
+  {
+    name: 'Paytomat',
+    stat: { value: 'NCR + Poster', label: 'POS providers' },
+    light: PaytomatLight,
+    dark: PaytomatDark,
+    className: 'h-[22px] sm:h-[30px]',
   },
 ];
 
 function LogoStrip() {
   return (
-    <ul className="col-span-full flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-6 sm:w-fit sm:justify-start sm:gap-x-12">
+    <ul className="col-span-full grid w-full grid-cols-3 items-start gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-5">
       {logos.map((logo) => (
-        <li key={logo.name}>
-          <Image
-            src={logo.light}
-            alt={logo.name}
-            className={cn('w-auto dark:hidden', logo.className)}
-          />
-          <Image
-            src={logo.dark}
-            alt={logo.name}
-            className={cn('hidden w-auto dark:block', logo.className)}
-          />
+        <li key={logo.name} className="flex flex-col items-center gap-1.5 text-center sm:gap-3">
+          <div className="flex h-7 items-center sm:h-9">
+            <Image
+              src={logo.light}
+              alt={logo.name}
+              className={cn('w-auto dark:hidden', logo.className)}
+            />
+            <Image
+              src={logo.dark}
+              alt={logo.name}
+              className={cn('hidden w-auto dark:block', logo.className)}
+            />
+          </div>
+          <p className="font-mono text-xs text-fd-muted-foreground">
+            <span className="block text-sm font-bold sm:text-base text-fd-foreground">
+              {logo.stat.value}
+            </span>
+            {logo.stat.label}
+          </p>
         </li>
       ))}
     </ul>
@@ -303,7 +336,6 @@ function ExpertiseTabs() {
         writer: (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <ServerCodeBlock
-              codeblock={{ className: 'border-l-8 border-l-mark' }}
               code={` 
 openapi: 3.1.0
 info:
@@ -357,7 +389,6 @@ paths:
         developer: (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <ServerCodeBlock
-              codeblock={{ className: 'border-l-8 border-l-mark' }}
               code={`
 import {
   ProjectManager,
@@ -410,7 +441,6 @@ import config from "../config";
         automation: (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <ServerCodeBlock
-              codeblock={{ className: 'border-l-8 border-l-mark' }}
               code={`
 ---
 title: FlightAware Chainlink (Testnet)
@@ -530,7 +560,7 @@ function CaseStudies() {
           }),
         )}
       >
-        Case <span className={mark}>studies</span>
+        Case studies
       </h2>
 
       {caseStudies.map((study) => {
@@ -587,7 +617,7 @@ function Toolchain() {
           }),
         )}
       >
-        <span className={mark}>Toolchain</span>
+        Toolchain
       </h2>
 
       <div className="relative col-span-full min-h-[250px] px-2 py-6 rounded-2xl z-2 border shadow-md overflow-hidden">
@@ -654,7 +684,9 @@ function Toolchain() {
           before it appears in the docs. If it doesn't run, it isn't published.
         </p>
         <ServerCodeBlock
-          codeblock={{ title: 'createWallet.ts', className: 'border-l-8 border-l-mark' }}
+          codeblock={{
+            title: 'createWallet.ts',
+          }}
           code={`
 export async function createWallet(opts: CreateWalletOptions): Promise<void> {
   const network = resolveNetwork(opts.network);
@@ -716,7 +748,7 @@ function Industries() {
           }),
         )}
       >
-        Domains I <span className={mark}>know</span>
+        Domains I know
       </h2>
 
       {domains.map((d) => {
@@ -745,7 +777,7 @@ function ClosingCTA() {
         )}
         id="contact"
       >
-        Let's work <span className={mark}>together</span>
+        Let's work together
       </h2>
 
       <div className={cn(cardVariants({ className: 'flex flex-col' }))}>
