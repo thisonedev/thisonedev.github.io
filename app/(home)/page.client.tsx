@@ -4,7 +4,6 @@ import { cva } from 'class-variance-authority';
 import { ArrowRight } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { useTheme } from 'next-themes';
 import {
   type ComponentProps,
   Fragment,
@@ -20,76 +19,22 @@ import AppRefImg from '../../content/images/app-ref.png';
 import GuideImg from '../../content/images/guide-ref.png';
 import SdkRefImg from '../../content/images/sdk-ref.png';
 
-const GrainGradient = dynamic(
-  () => import('@paper-design/shaders-react').then((mod) => mod.GrainGradient),
-  { ssr: false },
-);
-
 const Dithering = dynamic(
   () => import('@paper-design/shaders-react').then((mod) => mod.Dithering),
   { ssr: false },
 );
 
-export function Hero() {
-  const { resolvedTheme } = useTheme();
-  const ref = useRef<HTMLImageElement | null>(null);
-  const visible = useIsVisible(ref);
-  const [showShaders, setShowShaders] = useState(false);
-
-  useEffect(() => {
-    setTimeout(() => {
-      setShowShaders(true);
-    }, 400);
-  }, []);
-
-  return (
-    <>
-      {showShaders && (
-        <GrainGradient
-          className="absolute inset-0 animate-fd-fade-in duration-800"
-          colors={
-            resolvedTheme === 'dark'
-              ? ['#1a3d2b', '#0d2e1e', '#2a3a1e00']
-              : ['#d4e8d0', '#a8c5a0', '#e8ead800']
-          }
-          colorBack="#00000000"
-          softness={1}
-          intensity={0.9}
-          noise={0.5}
-          speed={visible ? 1 : 0}
-          shape="corners"
-          minPixelRatio={1}
-          maxPixelCount={1920 * 1080}
-        />
-      )}
-      {showShaders && (
-        <Dithering
-          width={720}
-          height={420}
-          colorBack="#00000000"
-          colorFront={resolvedTheme === 'dark' ? '#8aad78' : '#6b8f5e'}
-          shape="sphere"
-          type="4x4"
-          scale={0.7}
-          size={3}
-          speed={0}
-          frame={5000 * 120}
-          className="absolute animate-fd-fade-in duration-400 max-lg:bottom-[-65%] max-lg:left-[-120px] lg:top-[-5%] lg:right-0"
-          minPixelRatio={1}
-        />
-      )}
-    </>
-  );
-}
-
-const previewButtonVariants = cva('w-24 h-8 text-sm font-medium transition-colors rounded-full', {
-  variants: {
-    active: {
-      true: 'text-fd-primary-foreground',
-      false: 'text-fd-muted-foreground',
+const previewButtonVariants = cva(
+  'w-24 h-8 font-head text-xs font-bold transition-colors rounded-md',
+  {
+    variants: {
+      active: {
+        true: 'text-mark-ink',
+        false: 'text-fd-muted-foreground',
+      },
     },
   },
-});
+);
 
 export function PreviewImages(props: ComponentProps<'div'>) {
   const [active, setActive] = useState(0);
@@ -115,10 +60,10 @@ export function PreviewImages(props: ComponentProps<'div'>) {
 
   return (
     <div {...props} className={cn('relative grid', props.className)}>
-      <div className="absolute flex flex-row left-1/2 -translate-1/2 bottom-0 z-2 p-0.5 rounded-full bg-fd-card border shadow-xl">
+      <div className="absolute flex flex-row left-1/2 -translate-1/2 bottom-0 z-2 p-0.5 rounded-lg bg-fd-card border shadow-xl">
         <div
           role="none"
-          className="absolute bg-fd-primary rounded-full w-24 h-8 transition-transform z-[-1]"
+          className="absolute bg-mark rounded-md w-24 h-8 transition-transform z-[-1]"
           style={{
             transform: `translateX(calc(var(--spacing) * 24 * ${active}))`,
           }}
@@ -163,13 +108,13 @@ export function Writing({
   const [tab, setTab] = useState<(typeof ExpertiseTabs)[number]['value']>('writer');
 
   return (
-    <div className="col-span-full my-20">
-      <h2 className="text-4xl text-brand mb-8 text-center font-medium tracking-tight">
-        What I write
+    <div className="col-span-full mt-6">
+      <h2 className="mb-8 text-center font-head text-2xl font-bold tracking-tight lg:text-3xl">
+        What I <span className="bg-mark px-1.5 text-mark-ink">write</span>
       </h2>
       <p className="text-center mb-8 mx-auto w-full max-w-[800px]">
-        I write low-level API references and end-to-end integration tutorials with tested and runnable code
-        at every step.
+        I write low-level API references and end-to-end integration tutorials with tested and
+        runnable code at every step.
       </p>
       <div className="flex justify-center items-center gap-4 text-fd-muted-foreground mb-6">
         {ExpertiseTabs.map((item) => (
@@ -178,8 +123,8 @@ export function Writing({
             <button
               type="button"
               className={cn(
-                'text-lg font-medium transition-colors',
-                item.value === tab && 'text-brand',
+                'px-1.5 font-head text-sm font-bold transition-colors sm:text-base',
+                item.value === tab && 'bg-mark text-mark-ink',
               )}
               onClick={() => setTab(item.value)}
             >
@@ -232,16 +177,16 @@ const PROCESS_STEPS = [
 export function ProcessStrip() {
   return (
     <div className="rounded-2xl border bg-fd-card shadow-lg p-6 md:p-8">
-      <h2 className="text-2xl font-medium tracking-tight text-brand mb-8 text-center">
-        How I work
+      <h2 className="mb-8 text-center font-head text-2xl font-bold tracking-tight lg:text-3xl">
+        How I <span className="bg-mark px-1.5 text-mark-ink">work</span>
       </h2>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-5">
         {PROCESS_STEPS.map((step, i) => (
           <div key={step.number} className="flex flex-col">
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-xs font-mono text-brand font-bold">{step.number}</span>
+              <span className="font-head text-xs font-bold">{step.number}</span>
               {i < PROCESS_STEPS.length - 1 && (
-                <div className="hidden sm:block flex-1 h-px bg-brand/20" />
+                <div className="hidden sm:block flex-1 h-0.5 bg-mark" />
               )}
             </div>
             <h3 className="font-semibold mb-1 text-sm">{step.title}</h3>

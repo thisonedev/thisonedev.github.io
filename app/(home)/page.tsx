@@ -10,36 +10,46 @@ import {
   TerminalIcon,
   ZapIcon,
 } from 'lucide-react';
+import { JetBrains_Mono } from 'next/font/google';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Marquee } from '@/app/(home)/marquee';
-import { Hero, PreviewImages, ProcessStrip, Writing } from '@/app/(home)/page.client';
+import { PreviewImages, ProcessStrip, Writing } from '@/app/(home)/page.client';
 import { cn } from '@/lib/cn';
-import ChainlinkLogo from '../../content/images/logos/chainlink.png';
-import GnosisLogo from '../../content/images/logos/gnosis.png';
-import MyriaLogo from '../../content/images/logos/myria.png';
-import OmiseGoLogo from '../../content/images/logos/omisego.png';
+import ChainlinkDark from '../../content/images/logos/chainlink-dark.png';
+import ChainlinkLight from '../../content/images/logos/chainlink-light.png';
+import GnosisDark from '../../content/images/logos/gnosis-dark.png';
+import GnosisLight from '../../content/images/logos/gnosis-light.png';
+import MyriaDark from '../../content/images/logos/myria-dark.png';
+import MyriaLight from '../../content/images/logos/myria-light.png';
+import OmiseGoDark from '../../content/images/logos/omisego-dark.png';
+import OmiseGoLight from '../../content/images/logos/omisego-light.png';
+import PortraitImage from '../../content/images/portrait.webp';
 import KasimaImage from '../../content/images/reference-kasima.jpeg';
 import KhangImage from '../../content/images/reference-khang.jpeg';
 import PongImage from '../../content/images/reference-pong.jpeg';
 import StephenImage from '../../content/images/reference-stephen.jpeg';
 import StoryImage from '../../content/images/story.png';
 
-const headingVariants = cva('font-medium tracking-tight', {
+const headFont = JetBrains_Mono({ subsets: ['latin'], variable: '--font-head-web' });
+
+const mark = 'box-decoration-clone bg-mark px-1.5 text-mark-ink';
+
+const headingVariants = cva('font-head font-bold tracking-tight text-balance', {
   variants: {
     variant: {
-      h2: 'text-3xl lg:text-4xl',
-      h3: 'text-xl lg:text-2xl',
+      h2: 'text-2xl lg:text-3xl',
+      h3: 'text-lg lg:text-xl',
     },
   },
 });
 
 const buttonVariants = cva(
-  'inline-flex justify-center px-5 py-3 rounded-full font-medium tracking-tight transition-colors',
+  'inline-flex justify-center rounded-md px-5 py-3 font-head text-sm font-bold transition-[color,background-color,filter]',
   {
     variants: {
       variant: {
-        primary: 'bg-brand text-brand-foreground hover:bg-brand-200',
+        primary: 'bg-mark text-mark-ink hover:brightness-95',
         secondary: 'border bg-fd-secondary text-fd-secondary-foreground hover:bg-fd-accent',
       },
     },
@@ -63,45 +73,52 @@ const cardVariants = cva('rounded-2xl text-sm p-6 bg-origin-border shadow-lg', {
 
 export default function Page() {
   return (
-    <main className="text-landing-foreground pt-4 pb-6 dark:text-landing-foreground-dark md:pb-12">
-      <div className="relative flex min-h-[300px] h-[52vh] max-h-[900px] border rounded-2xl overflow-hidden mx-auto w-full max-w-[1400px] bg-origin-border">
-        <Hero />
-        <div className="flex flex-col z-2 px-4 size-full md:p-12 max-md:items-center max-md:text-center">
-          <h1 className="text-4xl my-4 leading-tighter font-medium xl:text-5xl xl:mb-12">
-            Hi. I'm Dmytro! I write
-            <br />
-            developer docs for
-            <br />
-            <span className="text-brand-secondary">web3 and AI companies</span>.
-          </h1>
-          <p className="text-sm text-fd-muted-foreground mb-6 font-mono">
-            5 clients · Fintech, L2s, Stablecoins
-          </p>
-          <div className="flex flex-row items-center gap-4 flex-wrap w-fit">
-            <a href="#contact" className={cn(buttonVariants(), 'max-sm:text-sm')}>
-              Get in Touch
-            </a>
-            <Link
-              href="/portfolio"
-              className={cn(buttonVariants({ variant: 'secondary' }), 'max-sm:text-sm')}
-            >
-              View Portfolio
-            </Link>
+    <main className={cn(headFont.variable, 'pt-4 pb-6 md:pb-12')}>
+      {/* at least one screen tall, so the testimonials slider is out of sight on landing */}
+      <div className="flex min-h-[calc(100svh-1rem)] flex-col">
+        <div className="relative mx-auto flex w-full max-w-[1400px] flex-col overflow-hidden rounded-2xl border bg-fd-card md:min-h-[380px] md:flex-row">
+          <div className="relative flex flex-1 flex-col justify-center p-5 pb-2 md:p-12 md:pr-[280px]">
+            <h1 className="mb-4 font-head text-[27px] leading-snug font-bold tracking-tight lg:text-4xl xl:text-5xl xl:leading-snug">
+              Hi. I'm Dmytro!
+              <br />I write developer docs&nbsp;for
+              <br />
+              <span className={mark}>web3 and AI companies.</span>
+            </h1>
+            <p className="mb-6 font-mono text-sm text-fd-muted-foreground">
+              5 clients · Fintech, L2s, Stablecoins
+            </p>
+            <div className="flex w-fit flex-row flex-wrap items-center gap-3">
+              <a href="#contact" className={buttonVariants()}>
+                Get in Touch
+              </a>
+              <Link href="/portfolio" className={buttonVariants({ variant: 'secondary' })}>
+                View Portfolio
+              </Link>
+            </div>
           </div>
+          <Image
+            src={PortraitImage}
+            alt="Cartoon portrait of Dmytro"
+            priority
+            className="pointer-events-none relative mr-4 mt-2 h-36 w-auto self-end md:absolute md:right-8 md:bottom-0 md:mt-0 md:mr-0 md:h-[340px]"
+          />
+        </div>
+
+        <div className="grid flex-1 grid-cols-1 content-center gap-10 py-7 px-6 mx-auto w-full max-w-[1400px] md:px-12 lg:grid-cols-2 lg:py-10">
+          <p className="text-2xl tracking-tight leading-snug font-light col-span-full md:text-3xl xl:text-4xl">
+            Documentation engineer with 8+ years of experience across{' '}
+            <span className="font-semibold">blockchain ecosystems</span>,{' '}
+            <span className="font-semibold">payments</span>,{' '}
+            <span className="font-semibold">APIs</span>, and{' '}
+            <span className="font-semibold">AI workflows</span>. I turn complex systems into docs
+            developers use.
+          </p>
+
+          <LogoStrip />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-10 mt-12 px-6 mx-auto w-full max-w-[1400px] md:px-12 lg:grid-cols-2 lg:mt-20">
-        <p className="text-2xl tracking-tight leading-snug font-light col-span-full md:text-3xl xl:text-4xl">
-          Technical writer with 8+ years of experience in{' '}
-          <span className="text-brand font-medium">APIs</span>,{' '}
-          <span className="text-brand font-medium">blockchain ecosystems</span>, and{' '}
-          <span className="text-brand font-medium">AI workflows</span>. I turn complex systems into
-          documentation developers use.
-        </p>
-
-        <LogoStrip />
-
+      <div className="grid grid-cols-1 gap-10 mt-3 px-6 mx-auto w-full max-w-[1400px] md:px-12 lg:mt-0 lg:grid-cols-2">
         <Testimonials />
 
         <WorkSamples />
@@ -121,22 +138,34 @@ export default function Page() {
   );
 }
 
+// same order and colours as the X header
 const logos = [
-  { name: 'Gnosis', image: GnosisLogo, className: 'h-7' },
-  { name: 'Myria', image: MyriaLogo, className: 'h-6' },
-  { name: 'OmiseGO', image: OmiseGoLogo, className: 'h-8' },
-  { name: 'Chainlink', image: ChainlinkLogo, className: 'h-7' },
+  { name: 'Gnosis', light: GnosisLight, dark: GnosisDark, className: 'h-5 sm:h-[30px]' },
+  { name: 'Myria', light: MyriaLight, dark: MyriaDark, className: 'h-[17px] sm:h-[26px]' },
+  { name: 'Chainlink', light: ChainlinkLight, dark: ChainlinkDark, className: 'h-[21px] sm:h-8' },
+  // the rings hang below "omise", so the logo moves down to put the lettering level with the others
+  {
+    name: 'OmiseGO',
+    light: OmiseGoLight,
+    dark: OmiseGoDark,
+    className: 'h-[23px] translate-y-[5px] sm:h-[35px] sm:translate-y-[7px]',
+  },
 ];
 
 function LogoStrip() {
   return (
-    <ul className="col-span-full grid w-fit grid-cols-2 items-center gap-x-10 gap-y-6 sm:flex">
+    <ul className="col-span-full flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-6 sm:w-fit sm:justify-start sm:gap-x-12">
       {logos.map((logo) => (
         <li key={logo.name}>
           <Image
-            src={logo.image}
+            src={logo.light}
             alt={logo.name}
-            className={cn('w-auto opacity-60 dark:invert', logo.className)}
+            className={cn('w-auto dark:hidden', logo.className)}
+          />
+          <Image
+            src={logo.dark}
+            alt={logo.name}
+            className={cn('hidden w-auto dark:block', logo.className)}
           />
         </li>
       ))}
@@ -244,8 +273,8 @@ function WorkSamples() {
           Documentation built for both humans and agents
         </h3>
         <p className="mb-4">
-          All samples include reusable code, verified output, and context
-          explaining the decisions behind it.
+          All samples include reusable code, verified output, and context explaining the decisions
+          behind it.
         </p>
         <p className="mb-6">
           Each piece is clear enough for a developer reading through it, and structured for AI
@@ -261,7 +290,7 @@ function WorkSamples() {
 
 function ProcessSection() {
   return (
-    <div className="col-span-full">
+    <div className="col-span-full mt-6">
       <ProcessStrip />
     </div>
   );
@@ -274,6 +303,7 @@ function ExpertiseTabs() {
         writer: (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <ServerCodeBlock
+              codeblock={{ className: 'border-l-8 border-l-mark' }}
               code={` 
 openapi: 3.1.0
 info:
@@ -311,8 +341,8 @@ paths:
                 API &amp; SDK References
               </h3>
               <p>
-                Structured and tied to request/response examples. Developers find
-                what they need without reading everything.
+                Structured and tied to request/response examples. Developers find what they need
+                without reading everything.
               </p>
               <ul className="text-xs list-disc list-inside mt-8 space-y-1">
                 <li>REST &amp; WebSocket endpoint coverage</li>
@@ -327,6 +357,7 @@ paths:
         developer: (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <ServerCodeBlock
+              codeblock={{ className: 'border-l-8 border-l-mark' }}
               code={`
 import {
   ProjectManager,
@@ -364,8 +395,8 @@ import config from "../config";
                 CLIs &amp; Sample Apps
               </h3>
               <p>
-                Runnable code. I build minimal working apps that the reader can clone, run, and adapt,
-                with no guessing from incomplete snippets.
+                Runnable code. I build minimal working apps that the reader can clone, run, and
+                adapt, with no guessing from incomplete snippets.
               </p>
               <ul className="text-xs list-disc list-inside mt-8 space-y-1">
                 <li>Structured CLIs</li>
@@ -379,6 +410,7 @@ import config from "../config";
         automation: (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <ServerCodeBlock
+              codeblock={{ className: 'border-l-8 border-l-mark' }}
               code={`
 ---
 title: FlightAware Chainlink (Testnet)
@@ -434,8 +466,8 @@ contract FlightAwareChainlink is ChainlinkClient {
                 Guides &amp; Tutorials
               </h3>
               <p>
-                End-to-end narratives that take a developer to a working integration.
-                Concept first, then code, with troubleshooting throughout.
+                End-to-end narratives that take a developer to a working integration. Concept first,
+                then code, with troubleshooting throughout.
               </p>
               <ul className="text-xs list-disc list-inside mt-8 space-y-1">
                 <li>Use-case walkthroughs (wallet, exchange, bridge)</li>
@@ -494,11 +526,11 @@ function CaseStudies() {
         className={cn(
           headingVariants({
             variant: 'h2',
-            className: 'mt-8 text-brand text-center mb-4 col-span-full',
+            className: 'mt-6 -mb-2 text-center col-span-full',
           }),
         )}
       >
-        Case studies
+        Case <span className={mark}>studies</span>
       </h2>
 
       {caseStudies.map((study) => {
@@ -506,12 +538,12 @@ function CaseStudies() {
         return (
           <div key={study.client} className={cn(cardVariants(), 'flex flex-col')}>
             <div className="flex items-center gap-3 mb-4">
-              <Icon className="text-brand size-5 shrink-0" />
+              <Icon className="size-5 shrink-0 text-fd-muted-foreground" />
               <span className="text-xs font-mono text-fd-muted-foreground uppercase tracking-wider">
                 {study.category}
               </span>
             </div>
-            <p className="text-xs font-medium text-brand mb-2">{study.client}</p>
+            <p className="mb-2 font-head text-xs font-bold">{study.client}</p>
             <h3 className={cn(headingVariants({ variant: 'h3', className: 'mb-3' }))}>
               {study.headline}
             </h3>
@@ -551,11 +583,11 @@ function Toolchain() {
         className={cn(
           headingVariants({
             variant: 'h2',
-            className: 'text-brand text-center mb-4 col-span-full',
+            className: 'mt-6 -mb-2 text-center col-span-full',
           }),
         )}
       >
-        Toolchain
+        <span className={mark}>Toolchain</span>
       </h2>
 
       <div className="relative col-span-full min-h-[250px] px-2 py-6 rounded-2xl z-2 border shadow-md overflow-hidden">
@@ -570,8 +602,8 @@ function Toolchain() {
             Docs as code.
           </h3>
           <p className="text-sm mb-4 text-fd-muted-foreground">
-            Every doc I produce lives in version control, is published through CI, and is reviewed like
-            code. Documentation stays in sync with the product.
+            Every doc I produce lives in version control, is published through CI, and is reviewed
+            like code. Documentation stays in sync with the product.
           </p>
           <Link
             href="/portfolio"
@@ -589,19 +621,19 @@ function Toolchain() {
           }),
         )}
       >
-        <LayoutIcon className="text-brand mb-4" />
+        <LayoutIcon className="mb-4 text-fd-muted-foreground" />
         <h3 className={cn(headingVariants({ variant: 'h3', className: 'mb-6' }))}>
           Platforms I work with
         </h3>
         <p className="mb-8 text-fd-muted-foreground">
-          I work with static generators and hosted portals, and pick the right tool for your stack and
-          constraints.
+          I work with static generators and hosted portals, and pick the right tool for your stack
+          and constraints.
         </p>
         <div className="mt-auto flex flex-col gap-2 @container mask-[linear-gradient(to_bottom,white,transparent)]">
           {tools.map((item) => (
             <div
               key={item.name}
-              className="flex flex-col text-sm gap-2 p-2 border border-dashed border-brand-secondary @lg:flex-row @lg:items-center last:@max-lg:hidden"
+              className="flex flex-col text-sm gap-2 p-2 border border-dashed border-mark @lg:flex-row @lg:items-center last:@max-lg:hidden"
             >
               <p className="font-medium text-nowrap">{item.name}</p>
               <p className="text-xs flex-1 @lg:text-end text-fd-muted-foreground">
@@ -613,7 +645,7 @@ function Toolchain() {
       </div>
 
       <div className={cn(cardVariants(), 'flex flex-col')}>
-        <CodeIcon className="text-brand mb-4" />
+        <CodeIcon className="mb-4 text-fd-muted-foreground" />
         <h3 className={cn(headingVariants({ variant: 'h3', className: 'mb-6' }))}>
           QA-like mindset
         </h3>
@@ -622,7 +654,7 @@ function Toolchain() {
           before it appears in the docs. If it doesn't run, it isn't published.
         </p>
         <ServerCodeBlock
-          codeblock={{ title: 'createWallet.ts' }}
+          codeblock={{ title: 'createWallet.ts', className: 'border-l-8 border-l-mark' }}
           code={`
 export async function createWallet(opts: CreateWalletOptions): Promise<void> {
   const network = resolveNetwork(opts.network);
@@ -680,18 +712,18 @@ function Industries() {
         className={cn(
           headingVariants({
             variant: 'h2',
-            className: 'mt-8 text-brand text-center mb-4 col-span-full',
+            className: 'mt-6 -mb-2 text-center col-span-full',
           }),
         )}
       >
-        Domains I know
+        Domains I <span className={mark}>know</span>
       </h2>
 
       {domains.map((d) => {
         const Icon = d.icon;
         return (
           <div key={d.name} className={cn(cardVariants(), 'flex flex-col')}>
-            <Icon className="text-brand mb-4" />
+            <Icon className="mb-4 text-fd-muted-foreground" />
             <h3 className={cn(headingVariants({ variant: 'h3', className: 'mb-4' }))}>{d.name}</h3>
             <p className="text-fd-muted-foreground">{d.description}</p>
           </div>
@@ -708,12 +740,12 @@ function ClosingCTA() {
         className={cn(
           headingVariants({
             variant: 'h2',
-            className: 'mt-8 text-brand text-center mb-4 col-span-full',
+            className: 'mt-6 -mb-2 text-center col-span-full',
           }),
         )}
         id="contact"
       >
-        Let's work together
+        Let's work <span className={mark}>together</span>
       </h2>
 
       <div className={cn(cardVariants({ className: 'flex flex-col' }))}>
@@ -752,14 +784,14 @@ function ClosingCTA() {
           }),
         )}
       >
-        <h2 className="text-3xl text-center font-extrabold font-mono uppercase mb-4 lg:text-4xl">
+        <h2 className="mb-4 px-4 text-center font-head text-2xl font-extrabold text-balance uppercase lg:text-3xl">
           Great docs = more clients
         </h2>
         <p className="text-center font-mono text-xs opacity-50 mb-8">
           and no, you can't automate everything yet.
         </p>
-        <div className="h-[200px] mt-auto overflow-hidden p-8 bg-gradient-to-b from-brand-secondary/10">
-          <div className="mx-auto bg-radial-[circle_at_0%_100%] from-60% from-transparent to-brand-secondary size-[500px] rounded-full" />
+        <div className="h-[200px] mt-auto overflow-hidden p-8 bg-gradient-to-b from-mark/10">
+          <div className="mx-auto bg-radial-[circle_at_0%_100%] from-60% from-transparent to-mark size-[500px] rounded-full" />
         </div>
       </div>
     </>

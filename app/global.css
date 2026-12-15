@@ -39,6 +39,11 @@
 }
 
 @theme inline {
+  /* home page: headings in Menlo where the device has it, and the yellow accent */
+  --font-head: Menlo, var(--font-head-web), monospace;
+  --color-mark: #f0df86;
+  --color-mark-ink: #17161c;
+
   --default-mono-font-family: var(--font-mono);
 
   --animate-marquee: marquee var(--duration) infinite linear;
