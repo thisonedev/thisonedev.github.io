@@ -1,7 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { ServerCodeBlock } from 'fumadocs-ui/components/codeblock.rsc';
 import {
-  ArrowUpRightIcon,
   BookOpenIcon,
   CodeIcon,
   FileTextIcon,
@@ -514,7 +513,30 @@ contract FlightAwareChainlink is ChainlinkClient {
   );
 }
 
-const caseStudies = [
+const caseStudies: {
+  icon: typeof GlobeIcon;
+  client: string;
+  category: string;
+  headline: string;
+  body: string;
+  href?: string;
+}[] = [
+  {
+    icon: CodeIcon,
+    client: 'Gnosis',
+    category: 'Payments · API Reference · SDK Docs',
+    headline: '115k+ merchants onboarded',
+    body: `Gnosis Pay had no API reference for merchants and integrators to build against. I wrote the original one from zero, documenting real payment flows from the first API call to live transactions. After it went public, 115k+ merchants onboarded and processed $200M+ in volume. On the Circles product, I wrote 70% of the SDK documentation, which cut partner integration time by 50 to 60%.`,
+    href: `https://docs.gnosispay.com/api-reference/`,
+  },
+  {
+    icon: LayoutIcon,
+    client: 'QVAC / Tether',
+    category: 'Coding Academy · Pears · Desktop App',
+    headline: '100+ interactive lessons published',
+    body: `Many coding schools approached Tether, but none could provide what it needed: open-weight models management and offline code execution. The courses that they had in mind depends on both, so Tether still had no solution that could teach its products. I built the academy as a desktop app on the same stack the team uses and wrote over 100 QVAC lessons, each with a tutorial and a code sample you can run on your own or remote device via secure pairing.`,
+    href: '/portfolio/case-studies/p2p-academy/',
+  },
   {
     icon: GlobeIcon,
     client: 'OMG Network',
@@ -573,20 +595,19 @@ function CaseStudies() {
                 {study.category}
               </span>
             </div>
-            <p className="mb-2 font-head text-xs font-bold">{study.client}</p>
+            <p className="mb-2 font-head text-xs font-bold">
+              {study.href ? (
+                <Link href={study.href} className="underline-offset-4 hover:underline">
+                  {study.client}
+                </Link>
+              ) : (
+                study.client
+              )}
+            </p>
             <h3 className={cn(headingVariants({ variant: 'h3', className: 'mb-3' }))}>
               {study.headline}
             </h3>
-            <p className="mb-6 text-fd-muted-foreground leading-relaxed">{study.body}</p>
-            <Link
-              href={study.href}
-              className={cn(
-                buttonVariants({ variant: 'secondary' }),
-                'mt-auto w-fit flex items-center gap-1',
-              )}
-            >
-              View case study <ArrowUpRightIcon className="size-3" />
-            </Link>
+            <p className="text-fd-muted-foreground leading-relaxed">{study.body}</p>
           </div>
         );
       })}
