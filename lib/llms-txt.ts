@@ -29,6 +29,7 @@ function isStandalonePage(page: { url: string }): boolean {
 }
 
 const COMMON_QUERIES: { title: string; page: { url: string } }[] = [
+  { title: 'Gnosis Case Study', page: { url: '/case-studies/gnosis' } },
   { title: 'OMG Network Case Study', page: { url: '/case-studies/omg-network' } },
   { title: 'Chainlink Case Study', page: { url: '/case-studies/chainlink' } },
   { title: 'Myria Case Study', page: { url: '/case-studies/myria' } },

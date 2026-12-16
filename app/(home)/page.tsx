@@ -526,15 +526,15 @@ const caseStudies: {
     client: 'Gnosis',
     category: 'Payments · API Reference · SDK Docs',
     headline: '115k+ merchants onboarded',
-    body: `Gnosis Pay had no API reference for merchants and integrators to build against. I wrote the original one from zero, documenting real payment flows from the first API call to live transactions. After it went public, 115k+ merchants onboarded and processed $200M+ in volume. On the Circles product, I wrote 70% of the SDK documentation, which cut partner integration time by 50 to 60%.`,
-    href: `https://docs.gnosispay.com/api-reference/`,
+    body: `Gnosis Pay integrators had no API reference to build against, so I wrote the original one from zero. After it went public, 115k+ merchants onboarded and processed $200M+ in volume.`,
+    href: '/portfolio/case-studies/gnosis/',
   },
   {
     icon: LayoutIcon,
     client: 'QVAC / Tether',
     category: 'Coding Academy · Pears · Desktop App',
     headline: '100+ interactive lessons published',
-    body: `Many coding schools approached Tether, but none could provide what it needed: open-weight models management and offline code execution. The courses that they had in mind depends on both, so Tether still had no solution that could teach its products. I built the academy as a desktop app on the same stack the team uses and wrote over 100 QVAC lessons, each with a tutorial and a code sample you can run on your own or remote device via secure pairing.`,
+    body: `Many coding schools approached Tether, but none could provide what it needed, so I built the academy as a desktop app with over 100 QVAC lessons, each with a tutorial and code you can run on your own machine.`,
     href: '/portfolio/case-studies/p2p-academy/',
   },
   {
@@ -542,7 +542,7 @@ const caseStudies: {
     client: 'OMG Network',
     category: 'L2 Infrastructure · Docs-as-code · Samples App · Product Spec',
     headline: 'Integration time: 2 hours → 3 minutes',
-    body: `OMG Network's Plasma-chain docs couldn't keep pace with a protocol under active development and partners had no single path through an integration. I rebuilt the Docusaurus portal on a docs-as-code workflow, built a JavaScript samples app covering every omg-js operation, wrote end-to-end use-case guides for exchanges and wallets (cutting integration time 60 to 70%), and authored the Community Points Engine technical specification, which received the highest ranking in Reddit's Great Scaling Bake-Off.`,
+    body: `Partners had no single integration path, so I rebuilt the portal as docs-as-code with samples and guides. Integration time dropped 60 to 70%, and my spec topped Reddit's Scaling Bake-Off.`,
     href: '/portfolio/case-studies/omg-network/',
   },
   {
@@ -550,7 +550,7 @@ const caseStudies: {
     client: 'Chainlink',
     category: 'Developer Portal · Guides & Tutorials · Community',
     headline: 'Support volume down 30 to 40%',
-    body: `Chainlink's portal was a closed Read the Docs site with no path for community contributions. I helped migrate it to an open-source Eleventy site, then wrote integration guides for every new data feed and new features as ther were released: price and data feeds, L2 sequencer health, job requests, Automation upkeep, etc. I also participated during hackathons and Discord to feed developer friction back into the docs rather than answering the same questions one at a time.`,
+    body: `The community couldn't contribute to the closed portal, so I helped move it to an open-source site, wrote guides for new features and turned Discord questions into docs. Support volume dropped 30 to 40%.`,
     href: '/portfolio/case-studies/chainlink/',
   },
   {
@@ -558,7 +558,7 @@ const caseStudies: {
     client: 'Myria',
     category: 'SDK References · Sample App · Developer Portal',
     headline: 'Partner integration time dropped 70 to 80%',
-    body: `Myria had no public developer documentation when I joined. Partners depended entirely on direct access to the engineering team. I built the portal from scratch, including SDK references, a Stark key SDK helper, a TypeScript samples app with runnable examples for every core flow, and a quickstart for new partners. Within the first few weeks, the portal attracted partners including AB de Villiers, LeapBlock Studios, and Crystal of Fate.`,
+    body: `Myria had no public developer docs, so I built the portal from scratch with SDK references and a TypeScript samples app for every core flow. AB de Villiers and LeapBlock Studios joined within weeks.`,
     href: '/portfolio/case-studies/myria/',
   },
   {
@@ -566,7 +566,7 @@ const caseStudies: {
     client: 'Paytomat',
     category: 'Content Strategy · API Docs · POS Integrations',
     headline: 'Audience engagement up 35 to 45% in the first few weeks',
-    body: `Paytomat built crypto POS infrastructure for merchants and needed to build an audience around it while simultaneously managing API docs for live integrations with NCR, Poster, and 1C. I ran the content strategy that grew engagement, contributed to two whitepapers that raised interest among non-technical clients by 30 to 40%, and kept the Console Panel REST API documentation accurate across three concurrent partner integrations. I also represented Paytomat at Malaysia's MaGIC Accelerator Program and numerous conferences for more than two years.`,
+    body: `Paytomat needed an audience and up-to-date API docs, so I ran content strategy, maintained the docs and contributed to two whitepapers. Non-technical client interest rose 30 to 40%.`,
     href: '/portfolio/case-studies/paytomat/',
   },
 ];

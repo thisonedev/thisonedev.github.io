@@ -1,68 +1,44 @@
 ---
 title: P2P Academy Case Study
-description: "P2P Academy: a fully local coding academy for Tether's stack"
+description: "A coding academy for Tether's products, with 100+ lessons, that runs on the learner's own computer"
 ---
 
-- **Role:** Curriculum architect and engineering writer, building the academy and authoring the lessons
-- **Engagement:** 2026
-- **Status:** V1, QVAC track live
+**Role:** Curriculum architect and engineering writer · 2026 · V1 live
 
-[Try the academy](https://p2pacademy.cc/) · [View lessons](https://github.com/thisonedev/p2p-academy/tree/master/packages/courses/courses/qvac/en)
+**[Try the academy](https://p2pacademy.cc/)** · **[View the lessons](https://github.com/thisonedev/p2p-academy/tree/master/packages/courses/courses/qvac/en)** · **[Source code](https://github.com/thisonedev/p2p-academy)**
 
-## Background
+![The P2P Academy landing screen](../../images/p2p-academy-landing.png)
 
-Tether is a stablecoin issuer that has expanded into P2P and open-source AI. Its bet is private, local models running on user devices, built on a stack that includes QVAC, Pears, Hypercore, and Bare.
+P2P Academy is a coding academy for the Tether ecosystem with Local AI integration and the QVAC SDK.
 
-## Goal
+## 1. No academy could teach Tether's products
 
-My goal was a Codecademy-style learning center for the full Tether product suite, where anyone can learn, build, test, and engage with existing and future products. The first track covers QVAC.
+**Problem:** Tether's AI runs on the user's own device. Many coding schools approached Tether, but their platforms couldn't support that.
 
-## Key problems solved
+**What I built:** A desktop cross-platform app where you can download and manage open-weight models, interact with a local AI assistant, and learn about 20 distinct categories to use AI.
 
-### Problem 1: No academy could handle local AI models
+**Result:** The app works offline on Mac, Linux, and Windows. [Test the app](https://p2pacademy.cc/).
 
-**Challenge**: Many coding schools approached Tether, but none could provide what it needed. They couldn't download and manage local AI models, and they couldn't run on its P2P stack. A course on a local-first stack depends on both, so Tether still had no academy that could teach its products.
+![Managing AI models in the academy](../../images/p2p-academy-models.png)
 
-**Solution**: I built the academy as a desktop app on the same stack it teaches: Pears, QVAC, Hypercore, and Bare. It manages QVAC models, includes a local AI assistant, and uses the same identity layer that powers Keet.
+## 2. Learners had nowhere to practice
 
-**Impact**: A desktop app for Mac, Linux, and Windows that works offline. Learners download, switch, and delete models from a settings page that shows storage use and download progress.
+**Problem:** A local-first course only works if learners can run the code.
 
-![landing](../../images/p2p-academy-landing.png)
+**What I built:** 100+ lessons, each with a tutorial and a code sample that runs inside the app.
 
-![demo](../../images/p2p-academy-demo.png)
+**Result:** The first course track is live. [See the lessons](https://github.com/thisonedev/p2p-academy/tree/master/packages/courses/courses/qvac/en).
 
-![models](../../images/p2p-academy-models.png)
+![A lesson with its code editor](../../images/p2p-academy-lesson.png)
 
-### Problem 2: Learners had no way to run P2P and local AI code
+## 3. Non-developers couldn't try local AI
 
-**Challenge**: A course on this stack only works if learners can run the code. That means code that executes against local models, sometimes on more than one device.
+**Problem:** Running an AI model on your own machine meant being a developer.
 
-**Solution**: I wrote over one hundred QVAC lessons, each with a tutorial and a code sample, and built them into a Monaco editor. Code runs on the learner's own device, or on another device after secure pairing with a code and the host's approval. The host reviews the code, asks for consent if it needs the microphone or the network, and runs it in an OS sandbox. Devices connect directly over an encrypted channel, with no server.
+**What I built:** A playground where people connect blocks into AI workflows without code, such as a receipt scanner or a meeting notes taker.
 
-**Impact**: The QVAC track is live with 100+ lessons.
+**Result:** The playground includes 22 ready-made workflows that run on the user's machine. [Try it in the app](https://p2pacademy.cc/).
 
-![lesson](../../images/p2p-academy-lesson.png)
+![The no-code playground](../../images/p2p-academy-playground.png)
 
-![pairing](../../images/p2p-academy-pairing.png)
-
-### Problem 3: Non-technical people had no way to play with local AI models
-
-**Challenge**: Many people who aren't developers still want to try local AI models. Until now, running one meant writing code.
-
-**Solution**: I built a playground into the academy. It is an n8n-style canvas where you connect nodes for media, voice, text, logic, and files into a workflow, then run it on local models with no code. The app downloads the models a workflow needs, such as a text-reading model and a language model, when you run it. A set of ready-made workflows, including a receipt scanner, a meeting notes taker, and a document search assistant, gives beginners a starting point.
-
-**Impact**: 22 ready-made workflows across text, translation, search, OCR, voice, image, video, music, and file tasks, all running locally.
-
-![playground](../../images/p2p-academy-playground.png)
-
-![playground search](../../images/p2p-academy-playground-search.png)
-
-## Final deliverables
-
-- The [P2P Academy](https://p2pacademy.cc/) desktop app for Mac, Linux, and Windows
-- [100+ QVAC lessons](https://github.com/thisonedev/p2p-academy/tree/master/packages/courses/courses/qvac/en), each with a tutorial and code sample
-- The [source repository](https://github.com/thisonedev/p2p-academy), including setup and build instructions
-- The playground, with its node library and 22 ready-made workflows
-- Lesson checks that run before every build: each lesson's tests against its vendored example, a drift check against the upstream SDK, and a frontmatter schema check
-- Docs linting with Vale, using Tether's shared style rules
-- Architecture and security-boundaries docs for the desktop app
+**Tools & Stack:** QVAC, Pears, Hypercore, Bare, Monaco.

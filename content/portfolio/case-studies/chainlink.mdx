@@ -1,55 +1,47 @@
 ---
 title: Chainlink Case Study
-description: "Chainlink: open sourcing a developer portal"
+description: "Cut support questions by 30 to 40% by turning developer feedback into docs"
 ---
 
-- **Role:** Technical Writer, working with the developer relations team
-- **Engagement:** February 2021 to September 2021
+**Role:** Technical Writer, working with the developer relations team · February 2021 to September 2021
 
-## Background
+**[Developer portal source](https://github.com/smartcontractkit/documentation)**
 
-Chainlink is a decentralized oracle network that connects smart contracts to off-chain data, external APIs, and other blockchains. Its documentation needed to serve a fast-growing range of integration patterns, from price feeds to automation, while staying approachable to engineers building on EVM-compatible chains for the first time.
+Chainlink is the industry standard oracle network connecting smart contracts to real-world data.
 
-## Goal
+## 1. The community couldn't contribute to the docs
 
-My role was to make the developer portal something the community could contribute to directly, give engineers runnable examples for the integration patterns they needed, and address the questions that kept resurfacing in support channels and at hackathons.
+**Problem:** External developers and community had no way to contribute to documentation. The structure no longer suited the growing number of integrations.
 
-## Key problems solved
+**What I built:** I helped move the developer portal to an open-source site where both team and outside contributors could submit changes.
 
-### Problem 1: No option for community to contribute to the docs
+**Result:** Developer engagement rose 25 to 35%. [See the source](https://github.com/smartcontractkit/documentation).
 
-**Challenge**: The portal was hosted on Read the Docs, with no path for external contributions and a structure that hadn't kept pace with the growing number of integrations and data providers Chainlink supported.
+![The developer portal](../../images/chainlink-1.png)
 
-**Solution**: I helped structure and migrate the Chainlink developer portal into an open-source, Eleventy-based site, with content organized so both the internal team and outside contributors could submit changes directly instead of routing everything through a closed process.
+## 2. New features needed guides
 
-**Impact**: Developer engagement increased 25 to 35%.
+**Problem:** Engineers couldn't use new features without proper explanation.
 
-![portal](../../images/chainlink-1.png)
+**What I built:** Guides and tutorials for each new integration and product release.
 
-### Problem 2: A growing number of integrations outpacing documentation
+**Result:** Engineers could complete common setups on their own and needed less help. See the guides:
 
-**Challenge**: Chainlink kept adding new price and data feeds, integration points, and Automation features. Each addition needed its own guide before engineers could use it.
+- [API calls](/portfolio/chainlink/api-calls)
+- [Price feeds on Arbitrum](/portfolio/chainlink/arbitrum-feeds)
+- [Flight data](/portfolio/chainlink/flight-aware)
+- [Network health checks](/portfolio/chainlink/health-flag)
+- [Automated contract tasks](/portfolio/chainlink/register-upkeep)
+- [Job requests](/portfolio/chainlink/job-requests)
 
-**Solution**: I delivered guides and tutorials as each new integration was released, covering it end to end: making job requests, pulling Arbitrum price feeds, working with Flight Aware data, checking L2 sequencer health, and registering Automation upkeep among them.
+![A step from one of the guides](../../images/upkeep-1.png)
 
-**Impact**: Gave engineers a self-serve path through the most common integrations. Less back-and-forth was needed to get a first integration working.
+## 3. Support kept answering the same questions
 
-![upkeep-1](../../images/upkeep-1.png)
+**Problem:** Developers hit the same obstacles again and again in support chats and at hackathons.
 
-### Problem 3: No feedback loop between support and the docs
+**What I built:** I joined hackathons and the developer Discord, collected the questions, and added the answers to the docs.
 
-**Challenge**: The same gaps surfaced repeatedly, both in general developer support and during hackathons, where teams under time pressure ran into the same blockers as engineers integrating outside of an event.
+**Result:** Support question volume dropped 30 to 40%. [See the docs source](https://github.com/smartcontractkit/documentation).
 
-**Solution**: I participated in hackathons and the developer Discord, gathering developer feedback in real time and feeding it back into the docs rather than answering the same questions individually each time they came up.
-
-**Impact**: Support question volume dropped 30 to 40%.
-
-## Final deliverables
-
-- An open-source [developer portal](https://github.com/smartcontractkit/documentation)
-- [Chainlink API Calls](/portfolio/chainlink/api-calls) guide
-- [Arbitrum Feeds](/portfolio/chainlink/arbitrum-feeds) integration guide
-- [Flight Aware](/portfolio/chainlink/flight-aware) integration guide
-- [L2 Sequencer Health Flag](/portfolio/chainlink/health-flag) guide
-- [How to Register Upkeep](/portfolio/chainlink/register-upkeep)
-- [How to Make an Existing Job Request](/portfolio/chainlink/job-requests)
+**Tools & Stack:** Solidity, Typescript, Eleventy, Discord.
